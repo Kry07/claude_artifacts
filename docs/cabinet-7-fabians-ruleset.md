@@ -4,34 +4,55 @@ Nov 21, 2026 · @Kolja Kauer
 
 ## Start here
 
-With `Skeleton: on` a Cabinet session runs Fabian's `claude-skeleton` exactly as its author runs it: the same rules, commands, hooks, skills, agents and status board. The only thing that is the session's own is the place. Everything sits in the person's own folder (Cabinet 3, Personal folders) instead of `.claude/` and the repo root, so it loads only in that person's sessions.
+Cabinet 7 stands alone: it is the whole rule set of a session, with no base under it. With `Skeleton: on` a session runs Fabian's `claude-skeleton` exactly as its author runs it: the same rules, commands, hooks, skills, agents, status board and settings. Cabinet 1 (Base Ant) and Cabinet 5 (Base Owl) do not apply, and neither do the docs built on a base (Cabinet 2, 4, 6, and Cabinet 3's embassy). Cabinet 3's Personal folders section gives it its place. The only thing that is the session's own is the place: everything sits in the person's own folder `claude-<person>/` (The place, below) instead of `.claude/` and the repo root, so it loads only in that person's sessions.
 
 Source: the skeleton at commit `f41d005`, as adopted in the Kalendo repo. Rewritten 2026-11-22 so that a comparison of a folder set up from this doc with the skeleton finds no difference in rules or behaviour. Alias art7, listed in Cabinet 0 – Index and `cabinets.tsv`.
 
+Standalone since 2026-11-23 (developer): as a layer on a base, the session carried two rule sets that disagree on done, push and merge, the status file, the next-session note, the work flow, review and helpers (Why standalone, below).
+
 Who wins:
 
-- **The skeleton's files are the rule text.** This doc lists them, says where they go and sums them up. Where this doc and a skeleton file disagree, the file wins and this doc is corrected.
-- On the skeleton's subjects Cabinet 7 wins over the base (Cabinet 1 or 5): branches, the guard, shipping, the status board, `done`, review, helpers, tests, CI, changelog, Docker and design.
-- The base keeps everything the skeleton says nothing about: the stages and sub-specs, section addresses, `go`, the REPORT format, the overseer's messages (Cabinet 2) and the safety rules.
+- The skeleton's files are the rule text. This doc lists them, says where they go and sums them up. Where this doc and a skeleton file disagree, the file wins and this doc is corrected.
+- The machine's rules file and the project's own `CLAUDE.md` stay in force, in the order below. They carry the safety rules of the place: production, secrets, Docker, destructive actions.
+- Nothing of a Cabinet base applies: no stage files or sub-specs, no section addresses or HERE line, no REPORT format, no `go N`, no `Confirmed:`/`Proposed:` prefixes, no `doc/` records, no NEXT-SESSION file under `~/.claude/`. The only Cabinet convention kept is the DOCS line with this doc's stamp.
 
 Order on a conflict inside the skeleton's own rules, as its rules file states it: the machine's rules (the VM rules file) first, then the skeleton's rules, then the project `CLAUDE.md`.
 
-## What changes in the base
+## Why standalone
 
-| Subject | Base alone | With `Skeleton: on` (as the skeleton has it) |
+On these subjects a base and the skeleton disagree. Standalone, the right column is the only rule.
+
+| Subject | Cabinet 1 / 5 | Cabinet 7 (the skeleton) |
 | --- | --- | --- |
-| Push, pull request, merge | each needs its own yes | calling `/ship` is the developer's yes to push the current branch, open its pull request and merge it |
-| `done` | only after the developer's yes to "Is this fully solved and checked?" | a row is `done` when it is merged through `/ship`; calling `/ship` is the yes |
-| Who moves a state | the session, `done` after the yes | only the row's owner moves it forward; the developer may overrule |
-| Status file | a snapshot with one line per section | the skeleton's board, in the shape below |
-| Next session | `~/.claude/<session>/NEXT-SESSION.md` | the board's "Next session" section, written so a new session can continue from the board alone; the NEXT-SESSION file only points to it |
-| Review before a merge | verifier and reviewer helpers | the built-in `/code-review` on the diff, then the security gate |
-| Helpers | scout, keeper, builder, architect, reviewer, verifier | the skeleton's agents (below) |
+| Push, pull request, merge | each needs its own yes | calling `/ship` is the developer's yes to push the branch, open its pull request and merge it |
+| done | only after the yes to "Is this fully solved and checked?" | merged through `/ship` |
+| Who moves a state | the session | only the row's owner; the developer may overrule |
+| Status file | `doc/STATUS.md`, a snapshot the session rewrites whole | `STATUS.md`, the board: one row per item, one writer per row |
+| Next session | `~/.claude/<session>/NEXT-SESSION.md` | the board's Next session section |
+| Work flow | five stage files, sections, `go N` before any code | ask when unclear, test first, one branch per item |
+| Review before a merge | verifier and fresh reviewer helpers | the built-in `/code-review` on the diff, then the security gate |
+| Helpers | scout, keeper, builder, architect, reviewer, verifier | explorer, scribe, implementer, tester, designer, orchestrator |
+| Records | `doc/NOTES.md`, `BUGS.md`, `LESSONS.md`, ADRs | the board, `CHANGELOG.md`, `docs/topics/<topic>/` |
 | Merge | not fixed | squash merge, branch deleted |
-| Status reminder | status written at state changes and `adjourn` | a stop hook demands a board update once, when uncommitted changes exist and the board is not among them |
-| Formatting | not fixed | Prettier runs after Edit, Write and MultiEdit on the file types it lists (not Rust); it does nothing when Prettier is not installed |
+| Status reminder | at state changes and adjourn | a stop hook demands a board update once |
+| Formatting | not fixed | Prettier after Edit, Write and MultiEdit |
 
-A section address (`B.2`) is used as the row ID on the board, so the base's addresses and the skeleton's rows are the same items.
+## First steps (every session)
+
+1. Read the machine's rules file, the project `CLAUDE.md` and your own `claude-<person>/RULES.md` (the session-start hook prints it). No folder yet: The place, Setting up.
+2. Reply with the DOCS line (Cabinet 0, Versions).
+3. Read the session-start check: without `gh` installed and signed in no work starts; for everything else it reports, give the developer the exact command to run.
+4. Before any work: `git fetch`, read your board and the other `claude-*/STATUS.md` (updatestatus), `gh pr list --state open`, `git branch -r`, and compare your paths with every open claim.
+5. Claim: your row under Now, committed with your first commit. Then work.
+
+## Switch lines
+
+`RULES.md` starts with these two lines, then the project facts (test command and suites, the integration, live and stable branch names, live systems never to touch, off-limits paths), then the skeleton's rules whole:
+
+```markdown
+Skeleton: on        (Cabinet 7, standalone: https://claude.ai/artifact/NaZnikby9hTFXvUxdRdrx7)
+Person: <person>
+```
 
 ## Files: what goes where
 
@@ -39,7 +60,7 @@ The personal folder holds a copy of every skeleton file. "Same" means the same c
 
 | Skeleton file | In `claude-<person>/` | Content |
 | --- | --- | --- |
-| `AGENTS.md` | `RULES.md` | the skeleton's rules, whole; the Cabinet core block and project facts stand above them |
+| `AGENTS.md` | `RULES.md` | the skeleton's rules, whole; the switch lines and project facts stand above them |
 | `STATUS.md` | `STATUS.md` | the board, template shape |
 | `.claude/settings.json`, hooks block | `hooks/hooks.json` | same hooks, same events and matchers |
 | `.claude/settings.json`, the rest | `settings.json` | same deny rules, same plugin list; loaded with `--settings` or merged into the own user settings |
@@ -52,7 +73,7 @@ The personal folder holds a copy of every skeleton file. "Same" means the same c
 
 Three files exist only because of the folder layout: `.claude-plugin/plugin.json` (makes the folder loadable), `hooks/hooks.json` (the hooks block as its own file) and `hooks/print-rules.mjs` (a second session-start hook that prints `RULES.md`, because a plugin cannot carry a `CLAUDE.md`).
 
-Machine baseline, from the skeleton's manifest: the plugins `superpowers`, `context7`, `typescript-lsp`, `claude-security` and `impeccable`, the pinned `security-audit` skill, and the npm tools `typescript` and `typescript-language-server`. Install them with `node claude-<person>/bootstrap/bootstrap.mjs --keep-user-settings`; the session-start check reports missing plugins and the missing skill; the npm tools are reported only by the bootstrap's check run.
+Machine baseline, from the skeleton's manifest: the plugins `superpowers`, `context7`, `typescript-lsp`, `claude-security` and `impeccable`, the pinned `security-audit` skill, and the npm tools `typescript` and `typescript-language-server`. Full mirror (Open points 8): install them with `node claude-<person>/bootstrap/bootstrap.mjs --force`, without `--keep-user-settings`, so the user files and user settings below become the author's too. The session-start check reports missing plugins and the missing skill; the npm tools are reported only by the bootstrap's check run (`--check`).
 
 The manifest holds more, and all of it belongs to running as the author does:
 
@@ -62,7 +83,7 @@ The manifest holds more, and all of it belongs to running as the author does:
 
 Project files stay shared and outside the folder: the CI workflow, the test scripts, `CHANGELOG.md`, `VERSION`, the formatter config.
 
-Check that nothing drifted: `diff -r` between the skeleton's files and the folder shows the folder path, the person's name, the core block in `RULES.md` and the rows of `STATUS.md`.
+Check that nothing drifted: `diff -r` between the skeleton's files and the folder shows the folder path, the person's name, the switch lines and project facts in `RULES.md` and the rows of `STATUS.md`.
 
 The `diff` also shows the three layout files above, any project exceptions written into the guard, and notes a project added to `RULES.md`. Verify the folder with `node --test claude-<person>/hooks/` and `claude plugin validate claude-<person>`.
 
@@ -192,25 +213,44 @@ Pick the cheapest model that can do the job. A subagent that returns incomplete 
 
 Limits in the agent files: `explorer` and `scribe` have only the tools Read, Glob, Grep and Bash. Turn limits are 20 for `explorer`, 12 for `scribe` and 40 for `implementer`, `tester` and `designer`. The `implementer` never touches a secret file, the board or the changelog and stays inside the paths it was given. The `orchestrator` file and the `adopt-skeleton` skill say to reply in German.
 
+## The place
+
+The folder rules are [Cabinet 3 – Embassy](https://claude.ai/artifact/Vk5nkKHnrXqFhwrRg7r3MM), section Personal folders: one folder per person, a root `CLAUDE.md` that is only the pointer, nothing shared in `.claude/`, one writer per folder, own clone and git identity, `/updatestatus`. They hold for any method; this doc only says what goes into the folder (Files) and how it is set up. With one board per folder, the skeleton's step "read the board and compare claims" covers the other people's boards too, through `/updatestatus`. Loading: `claude --plugin-dir claude-<person> --settings claude-<person>/settings.json`.
+
+### Setting up
+
+When the own `claude-<person>/` is missing, the session says so in its first reply and proposes the setup. After the developer's yes it:
+
+1. branches `chore/claude-<person>` from the integration branch;
+2. copies every skeleton file per the Files table, changing only the folder path and the person's name, and adds the three layout files;
+3. writes the two switch lines and the project facts into `RULES.md`, and the own pointer line into the root `CLAUDE.md`;
+4. checks with `node --test claude-<person>/hooks/` and `claude plugin validate claude-<person>`;
+5. ships through `/ship`.
+
+It never moves or changes another person's files. Where the skeleton still sits in the shared `.claude/`, moving it out changes every person's sessions, so that move waits until each of them agrees.
+
 ## Own way
 
-What a Cabinet session adds on top. None of it removes or weakens a skeleton rule.
+What a session adds on top of the skeleton. None of it removes or weakens a skeleton rule.
 
-- **Place:** the personal folder, loaded as a plugin, with a two-line pointer in the root `CLAUDE.md` (Cabinet 3). The developer, or the session after the developer's yes, writes that pointer; the `adopt-skeleton` skill never touches the root `CLAUDE.md`. Hence the three layout files listed under Files.
+- **Place:** the personal folder, loaded as a plugin, with a two-line pointer in the root `CLAUDE.md` (The place). The developer, or the session after the developer's yes, writes that pointer; the `adopt-skeleton` skill never touches the root `CLAUDE.md`. Hence the three layout files listed under Files.
 - **Other people's boards:** `updatestatus` reads the other `claude-*/STATUS.md` files and lists what touches the own paths.
-- **Cabinet layer:** stages, sub-specs, section addresses as row IDs, `go`, REPORTs, the overseer. The Cabinet helpers (scout, keeper, builder, architect, reviewer, verifier) may exist beside the skeleton's agents; they never replace `/code-review`, the security gate or any other `/ship` step.
-- **The developer's own choices, as the skeleton leaves them:** whether the bootstrap runs with `--keep-user-settings`, and which main-thread agent to use (the orchestrator is a personal choice per user). The skeleton's global file is not a choice of the bootstrap: a developer who keeps an own hand-written `~/.claude/CLAUDE.md` keeps it, and gets the skeleton's as a `.skeleton.md` copy beside it.
+- **Full mirror first, own wishes after (developer 2026-11-23):** a new folder starts as an exact copy of Fabian's setup, user side included: his global file as `~/.claude/CLAUDE.md` (the old one is kept as a backup), the model `opus`, the eight plugins off. Every own wish after that, the main-thread agent included, is a change listed here, so a diff against the skeleton shows exactly these listed changes and nothing else.
 
 ## Open points
 
 1. Decided 2026-11-22: `updatestatus` never switches branches, but it fetches and may read the other people's boards from the remote integration branch, read-only. With this the step before starting is the skeleton's.
 2. Decided 2026-11-22: the three guard fixes of the Kalendo copy in `claude-kolja/` (`git diff --no-index`, `git grep`, `gh` with a secret file; branch names from a config file) are offered to the skeleton's author. Until he takes them, that copy is stricter than the skeleton's guard and allows the same normal work.
-3. Decided 2026-11-22: the bootstrap runs with `--keep-user-settings`, as the skeleton's own start check recommends.
+3. Decided 2026-11-22, replaced 2026-11-23 by item 8: the bootstrap ran with `--keep-user-settings`.
 4. Decisions of 2026-11-21 replaced by this rewrite: merge commit (now squash, as the skeleton), `done` only after a separate yes (now `done` on merge through `/ship`), formatter off (now on).
 5. Decided 2026-11-23: alias art7, title Cabinet 7 – Fabian's Ruleset (Fabian agreed), and the switch name `Skeleton:` after his repo claude-skeleton; listed in Cabinet 0 – Index and `cabinets.tsv`.
+6. Decided 2026-11-23 (developer): Cabinet 7 stands alone, with no base; it mirrors Fabian's skeleton and settings. The Cabinet layer (stages, sections, REPORTs, overseer) is gone.
+7. Kalendo now: the skeleton still sits in the shared `.claude/`, so every session there already runs it. The move to `claude-kolja/` and `claude-fabian/` has Fabian's agreement (the developer, 2026-11-23): it changes only where his files sit, not how he works.
+8. Decided 2026-11-23 (developer): full mirror. A folder set up from this doc equals what Fabian's own bootstrap gives him, user files and user settings included (`--force`, no `--keep-user-settings`). The developer's own wishes come afterwards, as listed changes under Own way.
+9. Decided 2026-11-23 (developer): the folder rules stay in Cabinet 3 (Personal folders) and hold for any session; art7 is what goes into a folder. The root `CLAUDE.md` is only the pointer; facts every person needs stand in each person's `RULES.md`.
 
 ## Cabinet family
 
-All Cabinet docs, their aliases (art0–art7) and how they combine: [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH) (art0). In short: one base (art1 Base Ant or art5 Base Owl), plus art2, art3, art4, art6 or art7 on top; switches `Overseer:`, `People:`, `Usage:`, `Browser:`, `Skeleton:`.
+All Cabinet docs, their aliases (art0–art7) and how they combine: [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH) (art0). In short: one base (art1 Base Ant or art5 Base Owl), plus art2, art3, art4 or art6 on top; art7 stands alone, with no base, and takes its place from Cabinet 3's Personal folders; switches `Overseer:`, `People:`, `Usage:`, `Browser:`, `Skeleton:`.
 
-Version: a7-445ee718
+Version: a7-ee67399c

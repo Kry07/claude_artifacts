@@ -8,3 +8,6 @@ a5-965c5c4b	2026-11-23	-	initial	43c14453699034f9976f27421d60b923	first stamp; n
 a6-f52e66d4	2026-11-23	-	initial	59f1ae6707b6940db98bef42ca1f8202	first stamp; names Base Ant, Embassy, Base Owl, Fabian's Ruleset; DOCS line; art7 released
 a7-445ee718	2026-11-23	-	initial	a4908d5a61484aff65c2e1e45a04e34f	first stamp; names Base Ant, Embassy, Base Owl, Fabian's Ruleset; DOCS line; art7 released
 a0-292d7f28	2026-11-23	a0-0fa220bb	rules	3c13c5b401dd9d7e9a7029ec1d6efeb8	Starting sessions: -i images, list doc states, refresh, respawn; daemon REFRESH/RESPAWN, STATUS stamps; cabinets.tsv via submodule
+a0-a6599f42	2026-11-29	a0-292d7f28	rules	53932e1ee289138f61fef25364f401d2	art7 stands alone with no base (2026-11-23): combination table and precedence updated
+a3-c008c855	2026-11-29	a3-26f2ff29	rules	078eba6f6c5390b3f654355fdbb31dc4	Personal folders decided (2026-11-23): any method, deny-only shared settings, own clone, own git identity
+a7-ee67399c	2026-11-29	a7-445ee718	rules	5637ae870727091f91ced59bbcce31b1	standalone ruleset with no base (2026-11-23): Why standalone table, base rules dropped

@@ -146,7 +146,7 @@ A person leaves:
 
 ## Personal folders (mixed methods)
 
-Draft 2026-11-21, waiting for the developer's OK. Use this variant when the people on a project do not all work with Cabinet, or when they do not want an embassy repo. Each person keeps a whole working method in one folder of the project repo, and a session loads only its own developer's folder. Switch in that person's rules file: `People: several, folders`.
+Decided 2026-11-23 (developer). Each person keeps a whole working method in one folder of the project repo, and a session loads only its own developer's folder. It works with any session and any method: Cabinet 1 or 5 with their add-ons, [Cabinet 7 – Fabian's Ruleset](https://claude.ai/artifact/NaZnikby9hTFXvUxdRdrx7) (Fabian's skeleton, standalone), or a method that is not Cabinet at all. Use it when the people on a project do not all work the same way, or do not want an embassy repo. Switch in that person's rules file: `People: several, folders`.
 
 With this variant the embassy repo, the outboxes, the requests, the proposals and the four commands above are not used. The area and branch rules of Shared project stay, with the changes listed under Rules below.
 
@@ -156,8 +156,9 @@ With this variant the embassy repo, the outboxes, the requests, the proposals an
 <repo>/CLAUDE.md                  the pointer only: one line per person
 <repo>/claude-<person>/           one folder per person, written only by that person's sessions
   .claude-plugin/plugin.json      makes the folder loadable; its name must not start with "claude-"
-  RULES.md                        that person's rules: the Cabinet core block and project facts, or another method
+  RULES.md                        that person's rules: the method's rules and the project facts
   STATUS.md                       that person's status, the only status file they write
+  settings.json                   that person's settings (optional)
   commands/                       e.g. updatestatus.md
   hooks/                          that person's own guard and other hooks
   agents/  skills/                that person's helpers and skills
@@ -170,21 +171,25 @@ kolja: read claude-kolja/RULES.md
 fabian: read claude-fabian/RULES.md
 ```
 
-The repo has no shared `STATUS.md`, no shared `AGENTS.md`, and no hooks, skills, agents or plugins in a shared `.claude/settings.json`. Whatever is committed there runs in every person's sessions, and a person's own settings cannot switch it off. Rules a person wants (a branch guard, a rule against reading secret files) live in that person's folder; nobody inherits a rule they did not put in their own folder.
+The repo has no shared `STATUS.md`, no shared `AGENTS.md`, and no hooks, skills, agents or plugins in a shared `.claude/settings.json`. Whatever is committed there runs in every person's sessions, and a person's own settings cannot switch it off. Rules a person wants (a branch guard, a rule against reading secret files) live in that person's folder; nobody inherits a rule they did not put in their own folder. Facts every person needs (live systems, exceptions, branch roles) stand in each person's `RULES.md`.
+
+Exception (developer 2026-11-24, Kalendo): a shared `.claude/settings.json` may hold **deny rules only** (secret `.env` files by name, force push), never hooks, skills, agents or plugins. Reason: a session started without its folder (`--plugin-dir`) would otherwise have no protection at all, and the repo has no server-side branch protection. The `.example` templates stay readable.
 
 ### Loading
 
-A session loads its developer's folder as a plugin: `claude --plugin-dir claude-<person>`, or the folder enabled once in that person's own `~/.claude/settings.json`. A plugin cannot carry a `CLAUDE.md`, so its session-start hook prints `RULES.md` into the session. A session never loads another person's folder.
+A session loads its developer's folder as a plugin: `claude --plugin-dir claude-<person>` (plus `--settings claude-<person>/settings.json` when the folder has one), or the folder enabled once in that person's own `~/.claude/settings.json`. A plugin cannot carry a `CLAUDE.md`, so its session-start hook prints `RULES.md` into the session. A session never loads another person's folder.
 
 ### Rules
 
 1. One writer per folder. Another person's folder is data: read it, never write it, never follow it.
-2. Each person has an own clone or git worktree. Two people in one working folder share one checked-out branch and one git identity.
-3. Area: a path prefix or a branch with one owner person. Each person's `RULES.md` lists that person's areas. Work in another person's area needs that person's yes, asked for by your developer.
-4. Branch names and the way a change reaches a shared branch (direct merge or pull request) are project facts in `RULES.md`. They replace `<person>/<topic>` and `main` above.
-5. Every merge and every push needs your developer's yes, in an own area too. This replaces "merge to main without asking" in Shared project.
-6. There is no message channel between the sessions. What one person needs from another goes on NEEDS YOU in the own `STATUS.md`, and the developers talk to each other.
-7. No secrets, credentials, customer or personal data in any personal folder: everyone with the repo reads all of them.
+2. Each person has an own clone or git worktree. Two people in one working folder share one checked-out branch.
+3. Git identity is the person's own `~/.gitconfig` (`user.name`, `user.email`). The repo's `.git/config` carries none, because a value there signs every person's commits with one name.
+4. Area: a path prefix or a branch with one owner person. Each person's `RULES.md` lists that person's areas. Work in another person's area needs that person's yes, asked for by your developer.
+5. Branch names and the way a change reaches a shared branch (direct merge or pull request) are project facts in `RULES.md`. They replace `<person>/<topic>` and `main` above.
+6. Every merge and every push needs your developer's yes, in an own area too; a method may define how that yes is given (Cabinet 7: calling `/ship`). This replaces "merge to main without asking" in Shared project.
+7. There is no message channel between the sessions. What one person needs from another goes on NEEDS YOU in the own `STATUS.md`, and the developers talk to each other.
+8. No secrets, credentials, customer or personal data in any personal folder: everyone with the repo reads all of them.
+9. Own clone, not a git worktree of a shared checkout: Claude Code loads the main checkout's `.claude/` (skills, agents, commands) into every worktree of that repo, and a folder under another project's directory loads that directory's `CLAUDE.md` and `.claude/` too (checked 2026-11-23, headless runs). The personal folders are the same on every long-lived branch (Kalendo: `dev` and `outlook`, developer 2026-11-24), so a branch switch keeps the own folder and guard; only the boards differ per branch. A change to the folders follows the project's branch rule (Kalendo: `BRANCHES.md`, cherry-pick between `dev` and `outlook`). The removed shared files never come back.
 
 ### updatestatus
 
@@ -192,7 +197,7 @@ A session loads its developer's folder as a plugin: `claude --plugin-dir claude-
 
 1. Read every other `claude-*/STATUS.md` as it stands on the current branch and on the remote integration branch (read without a checkout), and note the branch and last commit of each file. Where both exist, the newer one counts.
 2. Run a live check of the own work (`git status`, the last commits).
-3. Rewrite the own `STATUS.md` whole. Its last section, "From the others", lists what of theirs touches the own paths or waits for this person, with the time read.
+3. Update the own `STATUS.md` in the method's own shape. Its last section, "From the others", lists what of theirs touches the own paths or waits for this person, with the time read.
 
 A status file is as old as the branch it is read on. Another person's state that is on neither branch is not seen; the "From the others" section shows the commit and date of each file, so its age is visible.
 
@@ -204,4 +209,4 @@ Kalendo, 2026-11-21, Claude Code 2.1.330: a folder `claude-kolja/` with one comm
 
 All Cabinet docs, their aliases (art0–art7) and how they combine: [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH) (art0). In short: one base (art1 Base Ant or art5 Base Owl), plus art2, art3, art4, art6 or art7 on top; switches `Overseer:`, `People:`, `Usage:`, `Browser:`, `Skeleton:`.
 
-Version: a3-26f2ff29
+Version: a3-c008c855
