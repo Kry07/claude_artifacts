@@ -1,6 +1,6 @@
 # Claude artifacts
 
-Copies of the Cabinet docs, the rules Claude Code sessions follow. The published versions live as Claude Docs, and sessions read those links; the files here are byte-for-byte copies of their Markdown export. How to use all of it: [MANUAL.md](MANUAL.md), published as [Cabinet docs – Manual](https://claude.ai/artifact/8177hnvixmmPsmEofuYwEL). The rule for changing a doc: [CLAUDE.md](CLAUDE.md).
+Copies of the Cabinet docs, the rules Claude Code sessions follow. The published versions live as Claude Docs, and sessions read those links; the files here are byte-for-byte copies of their Markdown export. How to use all of it: [MANUAL.md](MANUAL.md), published as [Cabinet docs – Manual](https://claude.ai/artifact/8177hnvixmmPsmEofuYwEL). The rule for changing a doc: [CLAUDE.md](CLAUDE.md). Only the docs keeper, `working-env-pckolja` in working-env, changes them.
 
 ## The docs
 
@@ -26,11 +26,11 @@ The current stamp of each doc is in [cabinets.tsv](cabinets.tsv), the history in
 - **art4 Cabinet 4 – Fast Forward (mode).** Unattended work across 5-hour windows. Usage is measured by a status line, paced to about 85% by day and 90% by night (weekly limit set by the developer), paused cleanly before the limit and woken up in the next window, until `stop fast forward`.
 - **art5 Cabinet 5 – Base Owl (base).** The newer of the two equal bases, built from one very successful session: numbered questions with recommendations, a verifier and a fresh reviewer with a risk list on every part, an autonomous-run section, NEEDS YOU, the `ASSUMED:` marker. Not the successor of Base Ant.
 - **art6 Cabinet 6 – Browser (partner).** A session on the PC that drives Chrome and runs UI tests for exactly one paired client session, which can be on any machine: TEST briefs in, RESULTs out, only on listed test hosts, no passwords, no real purchases.
-- **art7 Cabinet 7 – Fabian's Ruleset (ruleset).** With `Skeleton: on`, a session runs Fabian's `claude-skeleton` rules, commands, hooks, skills, agents and status board exactly as he does, from the person's own folder (Cabinet 3, Personal folders).
+- **art7 Cabinet 7 – Fabian's Ruleset (ruleset, standalone).** No base under it. With `Skeleton: on`, a session runs Fabian's `claude-skeleton` rules, commands, hooks, skills, agents and status board exactly as he does, from the person's own folder (Cabinet 3, Personal folders).
 
 ## How they combine
 
-See [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH): one base (Base Ant or Base Owl), plus art2, art3, art4, art6 or art7 on top; the switches; who works with whom; typical setups; starting sessions with `claude-spawn`.
+See [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH): one base (Base Ant or Base Owl), plus art2, art3, art4 or art6 on top, or art7 alone; the switches; who works with whom; typical setups; starting sessions with `claude-spawn`.
 
 ## History
 

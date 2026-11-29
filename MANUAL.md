@@ -6,7 +6,7 @@ How to use the Cabinet docs and the claude\_artifacts repo: which doc to give a 
 
 ## The docs
 
-Every session runs exactly one base, Base Ant or Base Owl, and may add any of the others on top. The rules for combining are in [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH).
+Every session runs exactly one base, Base Ant or Base Owl, and may add art2, art3, art4 or art6 on top. Cabinet 7 is the exception: it stands alone, with no base. The rules for combining are in [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH).
 
 | Alias | Doc | Kind | Pick it when |
 | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ By hand: compare a session's DOCS line, or a minister's DOCS row in its REPORT, 
 
 ## Changing a doc
 
-The easy way: open a Claude session in `~/coding/claude_artifacts` and say what to change, e.g. "art2: the overseer also reports helper sessions". Its `CLAUDE.md` makes it follow the steps below.
+The easy way: tell the docs keeper what to change, e.g. "art2: the overseer also reports helper sessions". It is `working-env-pckolja`, started with `claude-spawn keeper` on pckolja, and works in working-env's submodule `claude_artifacts/`. Other sessions send it `DOC REQUEST art2 rules` (or `wording`) with their proposal; nothing changes until you say so there. This repo's `CLAUDE.md` makes it follow the steps below.
 
 The steps:
 
@@ -80,7 +80,7 @@ The steps:
 2. Export it as Markdown and run `uv run tools/stamps.py new rules "<what changed>" art2.md` (or `wording`). It prints the new stamp line and updates `docs/`, `docs/stamps.tsv` and `cabinets.tsv`.
 3. Replace the doc's last line with that stamp line.
 4. Check: `uv run tools/stamps.py verify` says `current`, and the doc's export matches the file in `docs/`.
-5. Commit and push. working-env picks up `cabinets.tsv` through its submodule.
+5. Commit here, commit the submodule bump in working-env, then push both from working-env: `git push --recurse-submodules=on-demand`. Every machine picks up `cabinets.tsv` with its next pull.
 
 Edited on claude.ai and forgot the rest? `uv run tools/stamps.py check art2.md` says `EDITED`; continue at step 2.
 

@@ -74,7 +74,7 @@ Without it, paste the opening line into a new session: `Read and apply these Cab
 
 ## The daemon: one entrypoint per machine
 
-Every machine runs `daemon-<machine>`, e.g. `daemon-pckolja` and `daemon-mbedv-dev`. It starts at sign-in with `claude-spawn start`, which also starts the saved sessions. Any of the developer's sessions, on any machine, can message it:
+Every machine runs `daemon-<machine>`, e.g. `daemon-pckolja` and `daemon-mbedv-dev`. It starts at sign-in with `claude-spawn start`, which also starts the machine's keeper and the saved sessions. Any of the developer's sessions, on any machine, can message it:
 
 | Message | Reply |
 | --- | --- |
@@ -83,6 +83,7 @@ Every machine runs `daemon-<machine>`, e.g. `daemon-pckolja` and `daemon-mbedv-d
 | `STATUS` | `STATUS <machine>`, then `this machine: desktop` or `headless (no browser sessions)`, then one line per saved session: name, running or stopped, doc state, stamps, folder |
 | `REFRESH <name> [artN …] [force]`, `REFRESH stale` | `REFRESHED …` after the session re-read prompt was sent (it waits until the session is idle), or `FAILED …` |
 | `RESPAWN <name> [resume]` | `RESPAWNED <name> on <machine>` after close with handover and a fresh start, or `FAILED …` |
+| `SHUTDOWN <machine>` | `SHUTTING DOWN <machine>` at once; every session closes with its handover, all are disabled, the daemon stops itself; then `SHUT DOWN <machine>` or `FAILED …` |
 
 A session can't respawn itself; it asks its daemon. REFRESH and RESPAWN are sent only when the developer asked for them.
 
@@ -90,7 +91,7 @@ Anything else gets `REFUSED <why>`: no other commands, no kills except RESPAWN's
 
 ## Who builds the tools
 
-Every tool for managing Claude sessions belongs to the working-env repo: claude-spawn, the daemon, the usage scripts, the templates. Cabinet docs only say how to use them. A doc that needs a new tool asks working-env for it and describes it here once it exists.
+Every tool for managing Claude sessions belongs to the working-env repo: claude-spawn, the daemon, the usage scripts, the templates. Cabinet docs only say how to use them. A doc that needs a new tool asks working-env for it and describes it here once it exists. Each machine has one working-env session, its keeper working-env-\<machine>. Only the docs keeper (now working-env-pckolja) changes the Cabinet docs and makes their stamps, and only on the developer's word. Any other session sends it DOC REQUEST \<artN> rules (or wording) with a proposal, and never edits a doc itself.
 
 ## Versions
 
@@ -105,4 +106,4 @@ Every doc ends with its stamp, e.g. a2-3f9c21aa: the short alias (a2 = art2), th
 3. Add its row to `cabinets.tsv` in the claude\_artifacts repo; working-env reads it through its submodule, so claude-spawn knows it.
 4. No other doc changes. They all link here.
 
-Version: a0-a6599f42
+Version: a0-e8a441fc
