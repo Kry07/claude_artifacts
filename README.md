@@ -1,6 +1,6 @@
 # Claude artifacts
 
-Copies of the Cabinet docs, the rules Claude Code sessions follow. The published versions live as Claude Docs, and sessions read those links; the files here are byte-for-byte copies of their Markdown export. How to use all of it: [MANUAL.md](MANUAL.md), published as [Cabinet docs – Manual](https://claude.ai/artifact/8177hnvixmmPsmEofuYwEL). The rule for changing a doc: [CLAUDE.md](CLAUDE.md). Only the docs keeper, `working-env-pckolja` in working-env, changes them.
+Copies of the Cabinet docs, the rules Claude Code sessions follow. The published versions live as Claude Docs, and sessions read those links; the files here are byte-for-byte copies of their Markdown export. How to use all of it: [MANUAL.md](MANUAL.md), published as [Cabinet docs – Manual](https://claude.ai/artifact/8177hnvixmmPsmEofuYwEL). The rule for changing a doc: [CLAUDE.md](CLAUDE.md). Only the docs keeper, `keeper-pckolja` in working-env, changes them.
 
 ## The docs
 

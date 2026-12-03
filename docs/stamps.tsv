@@ -12,3 +12,4 @@ a0-a6599f42	2026-11-29	a0-292d7f28	rules	53932e1ee289138f61fef25364f401d2	art7 s
 a3-c008c855	2026-11-29	a3-26f2ff29	rules	078eba6f6c5390b3f654355fdbb31dc4	Personal folders decided (2026-11-23): any method, deny-only shared settings, own clone, own git identity
 a7-ee67399c	2026-11-29	a7-445ee718	rules	5637ae870727091f91ced59bbcce31b1	standalone ruleset with no base (2026-11-23): Why standalone table, base rules dropped
 a0-e8a441fc	2026-11-29	a0-a6599f42	rules	21091cad9df65609e1aef0fafb37ca50	daemon SHUTDOWN; keeper at sign-in; only the docs keeper changes docs, others send DOC REQUEST
+a0-91887647	2026-12-03	a0-e8a441fc	wording	5c8d5863794c1350fb65bb8bfbe7b35c	the keeper is keeper-<machine> (was working-env-<machine>)

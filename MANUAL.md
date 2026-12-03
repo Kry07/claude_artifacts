@@ -72,7 +72,7 @@ By hand: compare a session's DOCS line, or a minister's DOCS row in its REPORT, 
 
 ## Changing a doc
 
-The easy way: tell the docs keeper what to change, e.g. "art2: the overseer also reports helper sessions". It is `working-env-pckolja`, started with `claude-spawn keeper` on pckolja, and works in working-env's submodule `claude_artifacts/`. Other sessions send it `DOC REQUEST art2 rules` (or `wording`) with their proposal; nothing changes until you say so there. This repo's `CLAUDE.md` makes it follow the steps below.
+The easy way: tell the docs keeper what to change, e.g. "art2: the overseer also reports helper sessions". It is `keeper-pckolja`, started with `claude-spawn keeper` on pckolja, and works in working-env's submodule `claude_artifacts/`. Other sessions send it `DOC REQUEST art2 rules` (or `wording`) with their proposal; nothing changes until you say so there. This repo's `CLAUDE.md` makes it follow the steps below.
 
 The steps:
 

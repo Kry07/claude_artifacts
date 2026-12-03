@@ -91,7 +91,7 @@ Anything else gets `REFUSED <why>`: no other commands, no kills except RESPAWN's
 
 ## Who builds the tools
 
-Every tool for managing Claude sessions belongs to the working-env repo: claude-spawn, the daemon, the usage scripts, the templates. Cabinet docs only say how to use them. A doc that needs a new tool asks working-env for it and describes it here once it exists. Each machine has one working-env session, its keeper working-env-\<machine>. Only the docs keeper (now working-env-pckolja) changes the Cabinet docs and makes their stamps, and only on the developer's word. Any other session sends it DOC REQUEST \<artN> rules (or wording) with a proposal, and never edits a doc itself.
+Every tool for managing Claude sessions belongs to the working-env repo: claude-spawn, the daemon, the usage scripts, the templates. Cabinet docs only say how to use them. A doc that needs a new tool asks working-env for it and describes it here once it exists. Each machine has one working-env session, its keeper keeper-\<machine>. Only the docs keeper (now keeper-pckolja) changes the Cabinet docs and makes their stamps, and only on the developer's word. Any other session sends it DOC REQUEST \<artN> rules (or wording) with a proposal, and never edits a doc itself.
 
 ## Versions
 
@@ -106,4 +106,4 @@ Every doc ends with its stamp, e.g. a2-3f9c21aa: the short alias (a2 = art2), th
 3. Add its row to `cabinets.tsv` in the claude\_artifacts repo; working-env reads it through its submodule, so claude-spawn knows it.
 4. No other doc changes. They all link here.
 
-Version: a0-e8a441fc
+Version: a0-91887647
