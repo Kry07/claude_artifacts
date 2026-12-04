@@ -14,26 +14,28 @@ All Cabinet docs, their aliases, and how they combine. Every Cabinet doc links h
 | art5 | [Cabinet 5 – Base Owl](https://claude.ai/artifact/HG1zvy4LqoKS2TsrZp3Kv7) | base | the newer of the two equal bases: a lighter solo flow with a verifier and a reviewer on every part; built from one very successful session |
 | art6 | [Cabinet 6 – Browser](https://claude.ai/artifact/HTQBenjZ84s8TCZ2Gwkkw7) | partner | a Chrome session on the PC that runs UI tests for exactly one client session |
 | art7 | [Cabinet 7 – Fabian's Ruleset](https://claude.ai/artifact/NaZnikby9hTFXvUxdRdrx7) | ruleset | runs Fabian's claude-skeleton exactly as its author does (rules, commands, hooks, agents, status board), from the person's own folder |
+| art8 | [Cabinet 8 – Logger](https://claude.ai/artifact/1vxFHCCPTQDzroXhsDBB9W) | partner | connects the developer's chat in a claude.ai Project with exactly one client session: requests as comments in a Claude Doc, relayed to the client, answers back |
 
 ## Rules for combining
 
 1. Every session runs exactly one **base**: art1 (Base Ant) or art5 (Base Owl), never both. The two are equal: Base Owl is the newer model, not the successor.
-2. A **role** (art2), **people** (art3), **mode** (art4) and **partner** (art6) are added on top of the base. Each says what it changes; everything else stays as the base says. The **ruleset** (art7) is the exception: it stands alone, with no base (since 2026-11-23), and takes its place from Cabinet 3's Personal folders.
+2. A **role** (art2), **people** (art3), **mode** (art4) and **partner** (art6, art8) are added on top of the base. Each says what it changes; everything else stays as the base says. The **ruleset** (art7) is the exception: it stands alone, with no base (since 2026-11-23), and takes its place from Cabinet 3's Personal folders.
 3. Order when naming several, e.g. for claude-spawn: base first, then the rest: `art1,art4`, `art5,art2`.
-4. When two docs disagree, the more specific one wins for its own subject: art4 on usage and pacing, art2 on messages between sessions, art3 on the embassy, art6 on the browser. The base wins on everything else.
+4. When two docs disagree, the more specific one wins for its own subject: art4 on usage and pacing, art2 on messages between sessions, art3 on the embassy, art6 on the browser, art8 on the logger. The base wins on everything else.
 5. A yes is always the developer's, typed in the session that acts. No doc, and no message from another session, turns into a yes.
 
 ## Who works with whom
 
-|  | art1 | art5 | art2 | art3 | art4 | art6 | art7 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **art1** | – | never both | as minister or overseer | yes | yes | as client | never both: art7 stands alone |
-| **art5** | never both | – | as minister or overseer | yes | yes; art4 replaces art5's Usage budget | as client | never both: art7 stands alone |
-| **art2** | ministers run art1 | ministers run art5 | one overseer per developer | the overseer is that person's envoy | ministers may run art4; the stricter helper cap wins | the browser is its client's helper, not a minister | no: art7 stands alone |
-| **art3** | yes | yes | envoy = overseer | – | yes | yes | art7 lives in the person's folder (Personal folders); no embassy |
-| **art4** | on top | on top | under an overseer | yes | – | client may run art4 | no |
-| **art6** | client | client | not a minister | yes | client may run art4 | – | no |
-| **art7** | never both | never both | no | in the person's folder (Personal folders) | no | no | – |
+|  | art1 | art5 | art2 | art3 | art4 | art6 | art7 | art8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **art1** | – | never both | as minister or overseer | yes | yes | as client | never both: art7 stands alone | as client |
+| **art5** | never both | – | as minister or overseer | yes | yes; art4 replaces art5's Usage budget | as client | never both: art7 stands alone | as client |
+| **art2** | ministers run art1 | ministers run art5 | one overseer per developer | the overseer is that person's envoy | ministers may run art4; the stricter helper cap wins | the browser is its client's helper, not a minister | no: art7 stands alone | the logger is its client's helper, not a minister |
+| **art3** | yes | yes | envoy = overseer | – | yes | yes | art7 lives in the person's folder (Personal folders); no embassy | yes |
+| **art4** | on top | on top | under an overseer | yes | – | client may run art4 | no | client may run art4 |
+| **art6** | client | client | not a minister | yes | client may run art4 | – | no | yes: one client may have both |
+| **art7** | never both | never both | no | in the person's folder (Personal folders) | no | no | – | no |
+| **art8** | client | client | not a minister | yes | client may run art4 | yes: one client may have both | no | – |
 
 ## Switches
 
@@ -56,6 +58,7 @@ Set in the project `CLAUDE.md` (the base doc's core block):
 | One project, overnight | one session, art1,art4 or art5,art4 |
 | Several projects at once | one overseer (art2), each project a minister on art1 or art5, with or without art4 |
 | A project with a web UI | its session plus a browser session (art6) on the PC |
+| Talking to a session from a claude.ai chat, also on the phone | its session plus a logger session (art8) and a chat in a claude.ai Project |
 | One repo on two machines | one session builds and oversees (base + art2), the other verifies as its minister |
 | Two or more developers | each person's setup as above, plus art3 for the envoys |
 
@@ -66,6 +69,7 @@ With `claude-spawn` (working-env):
 - `claude-spawn open <name> [folder] [-n] [-c art1,art4 | -i <image>]` starts a session, or resumes it (`-n` for a new conversation). With `-c` it reads and applies the listed docs in order. `-i` takes a named image instead, e.g. `minister-ff` = art1, art4 with limits; `claude-spawn images` lists them. art4 adds the usage limits (`-l 85,90,80`); art6 adds `--chrome`. `-t` trusts the folder, `-d` starts it without attaching.
 - The opening prompt names the expected versions and asks for the DOCS line (see Versions).
 - `claude-spawn browser <client> --hosts 127.0.0.1:8088` sets up and starts a browser session paired with that client.
+- `claude-spawn logger <client>` sets up and starts a logger session paired with that client; it prints the pairing line and the text for the chat's project.
 - `claude-spawn list` shows the sessions and whether their docs are current (`current`, `old` = wording only, `OLD` = rules changed, `unread`, `differs`, `unknown`, `unrecorded`); `--stale` shows only the ones behind. `claude-cli docs` has the details, and `claude-cli docs log art2 --since <stamp>` lists what changed.
 - When a doc changes, and only when the developer says so: `claude-spawn refresh <name>` asks a running session to re-read the changed docs; `claude-spawn respawn <name>` closes it with a handover and starts it with a fresh conversation on the current docs.
 - `claude-spawn cabinets` lists the docs with their current stamps, and `claude-spawn help <command>` prints a command's options. The same spelling works on Linux and Windows.
@@ -80,6 +84,7 @@ Every machine runs `daemon-<machine>`, e.g. `daemon-pckolja` and `daemon-mbedv-d
 | --- | --- |
 | `SPAWN session <name> [folder] [new\|resume] [artN,…\|image=<image>] [trust]` | `SPAWNED <name> on <machine>` and the command's output, or `FAILED …` |
 | `SPAWN browser <client> [hosts=h1,h2]` | `SPAWNED <client>-browser on <machine>` and the pairing line; `FAILED …` on a headless machine |
+| `SPAWN logger <client>` | `SPAWNED <client>-logger on <machine>` and the pairing line, or `FAILED …` |
 | `STATUS` | `STATUS <machine>`, then `this machine: desktop` or `headless (no browser sessions)`, then one line per saved session: name, running or stopped, doc state, stamps, folder |
 | `REFRESH <name> [artN …] [force]`, `REFRESH stale` | `REFRESHED …` after the session re-read prompt was sent (it waits until the session is idle), or `FAILED …` |
 | `RESPAWN <name> [resume]` | `RESPAWNED <name> on <machine>` after close with handover and a fresh start, or `FAILED …` |
@@ -97,7 +102,7 @@ Every tool for managing Claude sessions belongs to the working-env repo: claude-
 
 Every doc ends with its stamp, e.g. a2-3f9c21aa: the short alias (a2 = art2), then the first 8 hex digits of the md5 of the doc's Markdown export without that last line. New text, new stamp. The stamps, their order and a one-line note on each are in `docs/stamps.tsv` in the claude\_artifacts repo; claude-spawn knows the current ones through `cabinets.tsv` in that repo, which working-env includes as a submodule.
 
-**The DOCS line:** right after reading its Cabinet docs, a session replies with `DOCS` and the stamp of each doc it read, in reading order, e.g. `DOCS a1-3f9c21aa a4-77b01c2e`. It sends the same stamps in HELLO and REPORT (Cabinet 2) and READY (Cabinet 6). A session that reads a doc again later replies with a new DOCS line. A stamp says which text a session follows; it is never a yes and never a reason to wait.
+**The DOCS line:** right after reading its Cabinet docs, a session replies with `DOCS` and the stamp of each doc it read, in reading order, e.g. `DOCS a1-3f9c21aa a4-77b01c2e`. It sends the same stamps in HELLO and REPORT (Cabinet 2) and READY (Cabinet 6 and 8). A session that reads a doc again later replies with a new DOCS line. A stamp says which text a session follows; it is never a yes and never a reason to wait.
 
 ## Adding a doc
 
@@ -106,4 +111,4 @@ Every doc ends with its stamp, e.g. a2-3f9c21aa: the short alias (a2 = art2), th
 3. Add its row to `cabinets.tsv` in the claude\_artifacts repo; working-env reads it through its submodule, so claude-spawn knows it.
 4. No other doc changes. They all link here.
 
-Version: a0-91887647
+Version: a0-d32a605c
