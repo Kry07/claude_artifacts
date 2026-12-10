@@ -15,27 +15,29 @@ All Cabinet docs, their aliases, and how they combine. Every Cabinet doc links h
 | art6 | [Cabinet 6 – Browser](https://claude.ai/artifact/HTQBenjZ84s8TCZ2Gwkkw7) | partner | a Chrome session on the PC that runs UI tests for exactly one client session |
 | art7 | [Cabinet 7 – Fabian's Ruleset](https://claude.ai/artifact/NaZnikby9hTFXvUxdRdrx7) | ruleset | runs Fabian's claude-skeleton exactly as its author does (rules, commands, hooks, agents, status board), from the person's own folder |
 | art8 | [Cabinet 8 – Logger](https://claude.ai/artifact/1vxFHCCPTQDzroXhsDBB9W) | partner | connects the developer's chat in a claude.ai Project with exactly one client session: requests as comments in a Claude Doc, relayed to the client, answers back |
+| art9 | [Cabinet 9 – Tickets](https://claude.ai/artifact/H6xS4R88BeUWThQ8jNESmW) | desk | a session that reads support tickets and explains them: a short brief, ideas what to do and how, a draft reply; it changes nothing and keeps customers' data local |
 
 ## Rules for combining
 
 1. Every session runs exactly one **base**: art1 (Base Ant) or art5 (Base Owl), never both. The two are equal: Base Owl is the newer model, not the successor.
-2. A **role** (art2), **people** (art3), **mode** (art4) and **partner** (art6, art8) are added on top of the base. Each says what it changes; everything else stays as the base says. The **ruleset** (art7) is the exception: it stands alone, with no base (since 2026-11-23), and takes its place from Cabinet 3's Personal folders.
+2. A **role** (art2), **people** (art3), **mode** (art4) and **partner** (art6, art8) are added on top of the base. Each says what it changes; everything else stays as the base says. The **ruleset** (art7) is the exception: it stands alone, with no base (since 2026-11-23), and takes its place from Cabinet 3's Personal folders. The **desk** (art9) stands alone too: tickets are not a repo project.
 3. Order when naming several, e.g. for claude-spawn: base first, then the rest: `art1,art4`, `art5,art2`.
-4. When two docs disagree, the more specific one wins for its own subject: art4 on usage and pacing, art2 on messages between sessions, art3 on the embassy, art6 on the browser, art8 on the logger. The base wins on everything else.
+4. When two docs disagree, the more specific one wins for its own subject: art4 on usage and pacing, art2 on messages between sessions, art3 on the embassy, art6 on the browser, art8 on the logger, art9 on tickets. The base wins on everything else.
 5. A yes is always the developer's, typed in the session that acts. No doc, and no message from another session, turns into a yes.
 
 ## Who works with whom
 
-|  | art1 | art5 | art2 | art3 | art4 | art6 | art7 | art8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **art1** | – | never both | as minister or overseer | yes | yes | as client | never both: art7 stands alone | as client |
-| **art5** | never both | – | as minister or overseer | yes | yes; art4 replaces art5's Usage budget | as client | never both: art7 stands alone | as client |
-| **art2** | ministers run art1 | ministers run art5 | one overseer per developer | the overseer is that person's envoy | ministers may run art4; the stricter helper cap wins | the browser is its client's helper, not a minister | no: art7 stands alone | the logger is its client's helper, not a minister |
-| **art3** | yes | yes | envoy = overseer | – | yes | yes | art7 lives in the person's folder (Personal folders); no embassy | yes |
-| **art4** | on top | on top | under an overseer | yes | – | client may run art4 | no | client may run art4 |
-| **art6** | client | client | not a minister | yes | client may run art4 | – | no | yes: one client may have both |
-| **art7** | never both | never both | no | in the person's folder (Personal folders) | no | no | – | no |
-| **art8** | client | client | not a minister | yes | client may run art4 | yes: one client may have both | no | – |
+|  | art1 | art5 | art2 | art3 | art4 | art6 | art7 | art8 | art9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **art1** | – | never both | as minister or overseer | yes | yes | as client | never both: art7 stands alone | as client | never both: art9 stands alone |
+| **art5** | never both | – | as minister or overseer | yes | yes; art4 replaces art5's Usage budget | as client | never both: art7 stands alone | as client | never both: art9 stands alone |
+| **art2** | ministers run art1 | ministers run art5 | one overseer per developer | the overseer is that person's envoy | ministers may run art4; the stricter helper cap wins | the browser is its client's helper, not a minister | no: art7 stands alone | the logger is its client's helper, not a minister | no |
+| **art3** | yes | yes | envoy = overseer | – | yes | yes | art7 lives in the person's folder (Personal folders); no embassy | yes | no |
+| **art4** | on top | on top | under an overseer | yes | – | client may run art4 | no | client may run art4 | no |
+| **art6** | client | client | not a minister | yes | client may run art4 | – | no | yes: one client may have both | no |
+| **art7** | never both | never both | no | in the person's folder (Personal folders) | no | no | – | no | no |
+| **art8** | client | client | not a minister | yes | client may run art4 | yes: one client may have both | no | – | yes: art9 may be its client |
+| **art9** | never both | never both | no | no | no | no | no | as client | – |
 
 ## Switches
 
@@ -59,6 +61,7 @@ Set in the project `CLAUDE.md` (the base doc's core block):
 | Several projects at once | one overseer (art2), each project a minister on art1 or art5, with or without art4 |
 | A project with a web UI | its session plus a browser session (art6) on the PC |
 | Talking to a session from a claude.ai chat, also on the phone | its session plus a logger session (art8) and a chat in a claude.ai Project |
+| Understanding support tickets | one ticket session (art9) in `~/tickets`; a logger (art8) on top to talk tickets through from the phone |
 | One repo on two machines | one session builds and oversees (base + art2), the other verifies as its minister |
 | Two or more developers | each person's setup as above, plus art3 for the envoys |
 
@@ -111,4 +114,4 @@ Every doc ends with its stamp, e.g. a2-3f9c21aa: the short alias (a2 = art2), th
 3. Add its row to `cabinets.tsv` in the claude\_artifacts repo; working-env reads it through its submodule, so claude-spawn knows it.
 4. No other doc changes. They all link here.
 
-Version: a0-d32a605c
+Version: a0-e5e26e7a

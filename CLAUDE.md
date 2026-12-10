@@ -20,5 +20,5 @@ Every doc ends with its stamp, `Version: a2-3f9c21aa`: the short alias and the f
 - **Kind:** `rules` when a session would act differently, `wording` when it only reads better. Sessions on an old `wording` stamp need no refresh.
 - **Never** write a stamp by hand, edit a committed row of `docs/stamps.tsv`, or change a doc's text after its stamp without making a new one.
 - **A new doc:** next alias, `· artN` in its title, its row in `cabinets.tsv` (alias, title, url, file; stamp columns `-`), then `new initial`. Also add it to Cabinet 0 – Index and README.md.
-- **Names:** Cabinet 0 – Index, 1 – Base Ant, 2 – Overseer, 3 – Embassy, 4 – Fast Forward, 5 – Base Owl, 6 – Browser, 7 – Fabian's Ruleset. Base Ant and Base Owl are equal bases; neither is the successor.
+- **Names:** Cabinet 0 – Index, 1 – Base Ant, 2 – Overseer, 3 – Embassy, 4 – Fast Forward, 5 – Base Owl, 6 – Browser, 7 – Fabian's Ruleset, 8 – Logger, 9 – Tickets. Base Ant and Base Owl are equal bases; neither is the successor.
 - **Every change to the repo's tools or routine** also updates `MANUAL.md` and republishes it.

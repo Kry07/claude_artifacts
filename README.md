@@ -15,6 +15,7 @@ Copies of the Cabinet docs, the rules Claude Code sessions follow. The published
 | art6 | [docs/cabinet-6-browser.md](docs/cabinet-6-browser.md) | [Cabinet 6 – Browser](https://claude.ai/artifact/HTQBenjZ84s8TCZ2Gwkkw7) | first run 2026-11-15 (rebuild-browser) |
 | art7 | [docs/cabinet-7-fabians-ruleset.md](docs/cabinet-7-fabians-ruleset.md) | [Cabinet 7 – Fabian's Ruleset](https://claude.ai/artifact/NaZnikby9hTFXvUxdRdrx7) | not used yet |
 | art8 | [docs/cabinet-8-logger.md](docs/cabinet-8-logger.md) | [Cabinet 8 – Logger](https://claude.ai/artifact/1vxFHCCPTQDzroXhsDBB9W) | new 2026-12-04, first test 2026-12-05 |
+| art9 | [docs/cabinet-9-tickets.md](docs/cabinet-9-tickets.md) | [Cabinet 9 – Tickets](https://claude.ai/artifact/H6xS4R88BeUWThQ8jNESmW) | new 2026-12-10 |
 
 The current stamp of each doc is in [cabinets.tsv](cabinets.tsv), the history in [docs/stamps.tsv](docs/stamps.tsv).
 
@@ -29,10 +30,11 @@ The current stamp of each doc is in [cabinets.tsv](cabinets.tsv), the history in
 - **art6 Cabinet 6 – Browser (partner).** A session on the PC that drives Chrome and runs UI tests for exactly one paired client session, which can be on any machine: TEST briefs in, RESULTs out, only on listed test hosts, no passwords, no real purchases.
 - **art7 Cabinet 7 – Fabian's Ruleset (ruleset, standalone).** No base under it. With `Skeleton: on`, a session runs Fabian's `claude-skeleton` rules, commands, hooks, skills, agents and status board exactly as he does, from the person's own folder (Cabinet 3, Personal folders).
 - **art8 Cabinet 8 – Logger (partner).** Connects the developer's chat in a claude.ai Project with exactly one client session: the chat writes requests as comments in a Claude Doc, the logger polls it, relays each request to its client and writes the answer back. It has no rights of its own anywhere.
+- **art9 Cabinet 9 – Tickets (desk).** A session that reads support tickets (Outlook mails, Kalendo tickets, pasted text) and explains them: a short brief, ideas what to do and how, a draft reply. It changes nothing outside its ticket folder, uses no subagents, and keeps customers' personal data on the machine. It stands alone, with no base.
 
 ## How they combine
 
-See [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH): one base (Base Ant or Base Owl), plus art2, art3, art4, art6 or art8 on top, or art7 alone; the switches; who works with whom; typical setups; starting sessions with `claude-spawn`.
+See [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH): one base (Base Ant or Base Owl), plus art2, art3, art4, art6 or art8 on top, or art7 or art9 alone; the switches; who works with whom; typical setups; starting sessions with `claude-spawn`.
 
 ## History
 

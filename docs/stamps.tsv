@@ -18,3 +18,5 @@ a0-d32a605c	2026-12-04	a0-91887647	rules	47b0d8dad7f9ba3fa2e6bebb912f1f1f	art8 L
 a8-6e3db559	2026-12-04	a8-d4265125	rules	43088ae0f6d52525c9471c84d735f01e	Cleanup: --remove with REMOVE file, UNPAIRED, closing note; a new doc at 900 threads
 a6-e68e0257	2026-12-10	a6-f52e66d4	rules	a4372071be87f0abe10c595c752e03a3	browsers command: mark each connected Chrome, the developer picks; first step 2 runs it when several are connected
 a8-caf15e9e	2026-12-10	a8-6e3db559	rules	960d00ba25faaf8fd22b16814179b061	logger checks its client name in ListAgents; no session joins the project, clear project steps, chat checks it reaches the doc
+a9-d250b42a	2026-12-10	-	initial	38329de1f40f80418b60a8da1017ffa9	first stamp; ticket session: reads a ticket, writes a brief with ideas and steps; changes nothing, no subagents, personal data stays local
+a0-e5e26e7a	2026-12-10	a0-d32a605c	rules	69c5ac9d77446fee38e45dc781a5258a	art9 Tickets added: docs table, stands alone like art7, who works with whom, typical setups
