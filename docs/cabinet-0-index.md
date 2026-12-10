@@ -15,7 +15,7 @@ All Cabinet docs, their aliases, and how they combine. Every Cabinet doc links h
 | art6 | [Cabinet 6 – Browser](https://claude.ai/artifact/HTQBenjZ84s8TCZ2Gwkkw7) | partner | a Chrome session on the PC that runs UI tests for exactly one client session |
 | art7 | [Cabinet 7 – Fabian's Ruleset](https://claude.ai/artifact/NaZnikby9hTFXvUxdRdrx7) | ruleset | runs Fabian's claude-skeleton exactly as its author does (rules, commands, hooks, agents, status board), from the person's own folder |
 | art8 | [Cabinet 8 – Logger](https://claude.ai/artifact/1vxFHCCPTQDzroXhsDBB9W) | partner | connects the developer's chat in a claude.ai Project with exactly one client session: requests as comments in a Claude Doc, relayed to the client, answers back |
-| art9 | [Cabinet 9 – Tickets](https://claude.ai/artifact/H6xS4R88BeUWThQ8jNESmW) | desk | a session that reads support tickets and explains them: a short brief, ideas what to do and how, a draft reply; it changes nothing and keeps customers' data local |
+| art9 | [Cabinet 9 – Tickets](https://claude.ai/artifact/H6xS4R88BeUWThQ8jNESmW) | desk | a claude.ai chat (or Code session) for one support ticket: estimate first, then the verdict, on request a customer reply and a billing note; it changes nothing, keeps customers' data in the chat and proposes improvements to its own doc |
 
 ## Rules for combining
 
@@ -61,7 +61,7 @@ Set in the project `CLAUDE.md` (the base doc's core block):
 | Several projects at once | one overseer (art2), each project a minister on art1 or art5, with or without art4 |
 | A project with a web UI | its session plus a browser session (art6) on the PC |
 | Talking to a session from a claude.ai chat, also on the phone | its session plus a logger session (art8) and a chat in a claude.ai Project |
-| Understanding support tickets | one ticket session (art9) in `~/tickets`; a logger (art8) on top to talk tickets through from the phone |
+| Understanding support tickets | a claude.ai Project Tickets with art9, one chat per ticket (in Code: `~/tickets`) |
 | One repo on two machines | one session builds and oversees (base + art2), the other verifies as its minister |
 | Two or more developers | each person's setup as above, plus art3 for the envoys |
 
@@ -114,4 +114,4 @@ Every doc ends with its stamp, e.g. a2-3f9c21aa: the short alias (a2 = art2), th
 3. Add its row to `cabinets.tsv` in the claude\_artifacts repo; working-env reads it through its submodule, so claude-spawn knows it.
 4. No other doc changes. They all link here.
 
-Version: a0-e5e26e7a
+Version: a0-5e9d6b5c

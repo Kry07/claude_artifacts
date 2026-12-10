@@ -19,7 +19,7 @@ Every session runs exactly one base, Base Ant or Base Owl, and may add art2, art
 | art6 | [Cabinet 6 – Browser](https://claude.ai/artifact/HTQBenjZ84s8TCZ2Gwkkw7) | partner | a project has a web UI to test in Chrome on the PC |
 | art7 | [Cabinet 7 – Fabian's Ruleset](https://claude.ai/artifact/NaZnikby9hTFXvUxdRdrx7) | ruleset | the session should follow Fabian's claude-skeleton exactly |
 | art8 | [Cabinet 8 – Logger](https://claude.ai/artifact/1vxFHCCPTQDzroXhsDBB9W) | partner | you want to talk to a session from a claude.ai chat, also on the phone |
-| art9 | [Cabinet 9 – Tickets](https://claude.ai/artifact/H6xS4R88BeUWThQ8jNESmW) | desk | you want help understanding a support ticket and ideas what to do |
+| art9 | [Cabinet 9 – Tickets](https://claude.ai/artifact/H6xS4R88BeUWThQ8jNESmW) | desk | you want help with a support ticket: estimate, verdict, customer reply, billing note |
 
 Base Ant and Base Owl are equal; Base Owl is the newer model, not the successor.
 
@@ -40,7 +40,7 @@ The session reads the docs on claude.ai, replies with its DOCS line (the stamps 
 | Several projects at once | one overseer with `art2`; each project `art1` or `art5` and its `CLAUDE.md` names the overseer |
 | A web UI to test | the project session, plus `claude-spawn browser <client>` (art6) |
 | Talking to a session from a chat | the project session, plus `claude-spawn logger <client>` (art8) and a claude.ai Project with the text it prints |
-| Understanding support tickets | `claude-spawn open tickets ~/tickets -n -c art9`, then `ticket <file>` |
+| Understanding support tickets | a claude.ai Project `Tickets` with the instructions block from art9, one chat per ticket, then `ticket <file>` |
 | Fabian's rules | `art1,art7` or `art5,art7`, with `Skeleton: on` in the project `CLAUDE.md` |
 
 Without claude-spawn, paste into a new session: `Read and apply these Cabinet docs, in this order: <links>. Run their First steps.`

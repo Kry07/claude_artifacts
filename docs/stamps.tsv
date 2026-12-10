@@ -20,3 +20,5 @@ a6-e68e0257	2026-12-10	a6-f52e66d4	rules	a4372071be87f0abe10c595c752e03a3	browse
 a8-caf15e9e	2026-12-10	a8-6e3db559	rules	960d00ba25faaf8fd22b16814179b061	logger checks its client name in ListAgents; no session joins the project, clear project steps, chat checks it reaches the doc
 a9-d250b42a	2026-12-10	-	initial	38329de1f40f80418b60a8da1017ffa9	first stamp; ticket session: reads a ticket, writes a brief with ideas and steps; changes nothing, no subagents, personal data stays local
 a0-e5e26e7a	2026-12-10	a0-d32a605c	rules	69c5ac9d77446fee38e45dc781a5258a	art9 Tickets added: docs table, stands alone like art7, who works with whom, typical setups
+a9-1b87302d	2026-12-10	a9-d250b42a	rules	b4b5acdd7b6ae302eb3e3abf6d956fc3	chat-first ticket session: rules first, estimate with about/asked/need and go|less, verdict first, reply in customer's language, billing note, learning notes to the keeper; reviewed by Fable
+a0-5e9d6b5c	2026-12-10	a0-e5e26e7a	wording	28d59a0de2d87112e9f777b73b4ec3ad	art9 row and Tickets setup: chat-first
