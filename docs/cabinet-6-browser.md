@@ -30,7 +30,7 @@ Read https://claude.ai/artifact/HTQBenjZ84s8TCZ2Gwkkw7 (Cabinet 6 – Browser) a
 
 ## First steps (every session)
 1. Read this file, then Cabinet 6.
-2. Load the Claude in Chrome tools and check the browser answers (tabs context).
+2. Load the Claude in Chrome tools and check the browser answers (tabs context). If several browsers are connected and this file names no deviceId, run `browsers` and wait for the developer's pick.
 3. Reply in one line: paired with, browser ok or not, test hosts. Then send `READY <alias> browser ok|broken <DOCS line>` to your client (DOCS line: Cabinet 0, Versions).
 4. Act only on the developer's next message or a TEST from your client.
 ```
@@ -114,6 +114,7 @@ The developer types these in the browser session.
 | Command | Does |
 | --- | --- |
 | `status` | Paired with, browser ok or not, queue, last result. |
+| `browsers` | Finds out which connected Chrome is which. Lists every browser Claude in Chrome can reach (name, OS, deviceId, local or not). In each one, opens a new tab on the first Test host and marks it: the title becomes `<alias> test <deviceId>`, plus a fixed yellow banner with the same text and the browser name (page DOM only, no dialog). Reports a table (browser, OS, deviceId, result: marked \| blocked by the extension \| no answer) and waits. The developer says which window showed the marker: select that deviceId, close the marker tabs in the others, and offer the Chrome line for this folder's CLAUDE.md, or for `~/claude/BROWSER.md` below `## Chrome line` so later browser sessions on that machine get it. Rules 3, 6 and 7 apply: a blocked host is reported, never worked around. |
 | `go <id>` | Continues a TEST paused on NEED. |
 | `pause` | Finishes the current step, sends `NEED <id> paused`, takes no new TEST until `resume`. |
 | `resume` | Takes TESTs again. |
@@ -131,4 +132,4 @@ The developer types these in the browser session.
 
 All Cabinet docs, their aliases (art0–art7) and how they combine: [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH) (art0). In short: one base (art1 Base Ant or art5 Base Owl), plus art2, art3, art4, art6 or art7 on top; switches `Overseer:`, `People:`, `Usage:`, `Browser:`, `Skeleton:`.
 
-Version: a6-f52e66d4
+Version: a6-e68e0257
