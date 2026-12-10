@@ -30,17 +30,18 @@ Read https://claude.ai/artifact/1vxFHCCPTQDzroXhsDBB9W (Cabinet 8 – Logger) an
 ## First steps (every session)
 1. Read this file, then Cabinet 8.
 2. Read LOGGER.json. No doc yet: do Cabinet 8, First start.
-3. Start the listener (Cabinet 8, The listener), then poll once.
-4. Reply in one line: paired with, doc link, listener on, open requests.
+3. Check the client: `Paired with:` must be a name ListAgents shows. If not, tell the developer the closest names and wait for their word; never guess.
+4. Start the listener (Cabinet 8, The listener), then poll once.
+5. Reply in one line: paired with, doc link, listener on, open requests.
    Then send `READY <alias> logger <doc link> <DOCS line>` to your client.
-5. Act only on LOGGER POLL, an answer from a session you relayed to, or the developer's message.
+6. Act only on LOGGER POLL, an answer from a session you relayed to, or the developer's message.
 ```
 
 3. Start it: `claude-spawn open <client>-logger ~/coding/<client>-logger -n -c art8`. A cheaper model is enough: claude-spawn starts it with `--model sonnet`.
 4. **Pairing, confirmed by the developer in both places.** A session never takes another session's word for it.
    - In the logger, the `Paired with:` line does it.
    - In the client, the developer types once the pairing line that claude-spawn prints (Client side).
-   - In claude.ai, the developer creates the project `<client> logger` and pastes the text of `PROJECT.md` as its instructions. The project, not the logger, decides what the chat may write.
+   - In claude.ai, the developer creates the project `<client> logger`, pastes the text of `PROJECT.md` as its instructions and starts a chat in it. No session is added to the project: claude.ai cannot hold a Code session in a project, and the doc is the only link. The project, not the logger, decides what the chat may write.
 
 ## First start
 
@@ -52,7 +53,7 @@ When LOGGER.json has no doc:
    - **Answers:** long answers that do not fit in a reply. Only you write it, and only by adding at the end.
 2. Write a note on the Requests tab (a comment on its text, no anchor): `Logger <alias> ready`. Its `actor.principal` is the developer's: you act as the developer.
 3. Write `LOGGER.json`: `{"doc": "<link>", "requests": "<tab id>", "notes": "<tab id>", "answers": "<tab id>", "principal": "<principal>", "seq": <seq of that note>, "open": {}}`.
-4. Put the doc link into `PROJECT.md` (replace `{{DOC}}`) and show the developer its text: they paste it as the project's instructions.
+4. Put the doc link into `PROJECT.md` (replace `{{DOC}}`) and show the developer its text, with these steps: on claude.ai, create a project named \<client> logger, paste the text as its instructions, and start a chat in it. The chat's first reply checks that it can read the doc; if it cannot, the developer turns on the Claude Docs connector in that chat.
 
 ## The listener
 
@@ -171,4 +172,4 @@ The developer types these in the logger session.
 
 All Cabinet docs, their aliases (art0–art8) and how they combine: [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH) (art0). The logger, like the browser (art6), is a partner of one client and stands on its own.
 
-Version: a8-6e3db559
+Version: a8-caf15e9e
