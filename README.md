@@ -16,6 +16,7 @@ Copies of the Cabinet docs, the rules Claude Code sessions follow. The published
 | art7 | [docs/cabinet-7-fabians-ruleset.md](docs/cabinet-7-fabians-ruleset.md) | [Cabinet 7 – Fabian's Ruleset](https://claude.ai/artifact/NaZnikby9hTFXvUxdRdrx7) | not used yet |
 | art8 | [docs/cabinet-8-logger.md](docs/cabinet-8-logger.md) | [Cabinet 8 – Logger](https://claude.ai/artifact/1vxFHCCPTQDzroXhsDBB9W) | new 2026-12-04, first test 2026-12-05 |
 | art9 | [docs/cabinet-9-tickets.md](docs/cabinet-9-tickets.md) | [Cabinet 9 – Tickets](https://claude.ai/artifact/H6xS4R88BeUWThQ8jNESmW) | new 2026-12-10 |
+| art10 | [docs/cabinet-10-week-hours.md](docs/cabinet-10-week-hours.md) | [Cabinet 10 – Week Hours](https://claude.ai/artifact/F9rbuCTFSQAfLkbzAsvGWX) | new 2026-12-11 |
 
 The current stamp of each doc is in [cabinets.tsv](cabinets.tsv), the history in [docs/stamps.tsv](docs/stamps.tsv).
 
@@ -31,10 +32,11 @@ The current stamp of each doc is in [cabinets.tsv](cabinets.tsv), the history in
 - **art7 Cabinet 7 – Fabian's Ruleset (ruleset, standalone).** No base under it. With `Skeleton: on`, a session runs Fabian's `claude-skeleton` rules, commands, hooks, skills, agents and status board exactly as he does, from the person's own folder (Cabinet 3, Personal folders).
 - **art8 Cabinet 8 – Logger (partner).** Connects the developer's chat in a claude.ai Project with exactly one client session: the chat writes requests as comments in a Claude Doc, the logger polls it, relays each request to its client and writes the answer back. It has no rights of its own anywhere.
 - **art9 Cabinet 9 – Tickets (desk).** Mainly a claude.ai chat in a Project `Tickets`, one chat per support ticket: an estimate first (about, asked, plan, minutes, go or less), then the verdict, and on request a customer reply in the customer's language and a billing note. It changes nothing, uses no subagents and keeps customers' data in the chat. After each ticket it may propose a `DOC REQUEST art9` to the docs keeper, so the doc improves ticket by ticket. It stands alone, with no base.
+- **art10 Cabinet 10 – Week Hours (desk).** A Code session that assigns a week's working time to tickets before billing. It reads the daily notes in the developer's Obsidian vault (through the vault's MCP server), checks them against call lists, remote-session timelines and contact lists, proposes each day as a table, and writes the notes back only on the developer's word, after a backup and in the vault's own style. The time tool stays the source. It stands alone, with no base.
 
 ## How they combine
 
-See [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH): one base (Base Ant or Base Owl), plus art2, art3, art4, art6 or art8 on top, or art7 or art9 alone; the switches; who works with whom; typical setups; starting sessions with `claude-spawn`.
+See [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH): one base (Base Ant or Base Owl), plus art2, art3, art4, art6 or art8 on top, or art7, art9 or art10 alone; the switches; who works with whom; typical setups; starting sessions with `claude-spawn`.
 
 ## History
 
