@@ -17,13 +17,14 @@ All Cabinet docs, their aliases, and how they combine. Every Cabinet doc links h
 | art8 | [Cabinet 8 – Logger](https://claude.ai/artifact/1vxFHCCPTQDzroXhsDBB9W) | partner | connects the developer's chat in a claude.ai Project with exactly one client session: requests as comments in a Claude Doc, relayed to the client, answers back |
 | art9 | [Cabinet 9 – Tickets](https://claude.ai/artifact/H6xS4R88BeUWThQ8jNESmW) | desk | a claude.ai chat (or Code session) for one support ticket: estimate first, then the verdict, on request a customer reply and a billing note; it changes nothing, keeps customers' data in the chat and proposes improvements to its own doc |
 | art10 | [Cabinet 10 – Week Hours](https://claude.ai/artifact/F9rbuCTFSQAfLkbzAsvGWX) | desk | a Code session that assigns a week's working time to tickets for billing: reads the daily notes in the Obsidian vault, checks them against call lists and remote-session timelines, proposes each day, and writes the notes only on the developer's word, with a backup |
+| art11 | [Cabinet 11 – Telephone](https://claude.ai/artifact/KRndoFDhdUmFNwcH9NsNp4) | line | two sessions talk directly through one shared Claude Doc: the developer marks who sends and who receives, and the receiver works on each call without clearing it with the sender first |
 
 ## Rules for combining
 
 1. Every session runs exactly one **base**: art1 (Base Ant) or art5 (Base Owl), never both. The two are equal: Base Owl is the newer model, not the successor.
-2. A **role** (art2), **people** (art3), **mode** (art4) and **partner** (art6, art8) are added on top of the base. Each says what it changes; everything else stays as the base says. The **ruleset** (art7) is the exception: it stands alone, with no base (since 2026-11-23), and takes its place from Cabinet 3's Personal folders. The **desk** docs (art9, art10) stand alone too: tickets and hours are not a repo project.
+2. A **role** (art2), **people** (art3), **mode** (art4) and **partner** (art6, art8) are added on top of the base. Each says what it changes; everything else stays as the base says. The **ruleset** (art7) is the exception: it stands alone, with no base (since 2026-11-23), and takes its place from Cabinet 3's Personal folders. The **desk** docs (art9, art10) stand alone too: tickets and hours are not a repo project. A line (art11) goes on top of any session, a desk too; only art7 takes none.
 3. Order when naming several, e.g. for claude-spawn: base first, then the rest: `art1,art4`, `art5,art2`.
-4. When two docs disagree, the more specific one wins for its own subject: art4 on usage and pacing, art2 on messages between sessions, art3 on the embassy, art6 on the browser, art8 on the logger, art9 on tickets, art10 on hours. The base wins on everything else.
+4. When two docs disagree, the more specific one wins for its own subject: art4 on usage and pacing, art2 on messages between sessions, art3 on the embassy, art6 on the browser, art8 on the logger, art9 on tickets, art10 on hours, art11 on lines between two sessions. The base wins on everything else.
 5. A yes is always the developer's, typed in the session that acts. No doc, and no message from another session, turns into a yes.
 
 ## Who works with whom
@@ -40,6 +41,8 @@ All Cabinet docs, their aliases, and how they combine. Every Cabinet doc links h
 | **art8** | client | client | not a minister | yes | client may run art4 | yes: one client may have both | no | – | yes: art9 may be its client | yes: art10 may be its client |
 | **art9** | never both | never both | no | no | no | no | no | as client | – | no |
 | **art10** | never both | never both | no | no | no | no | no | as client | no | – |
+
+art11 combines with every doc above except art7: a line changes only how two sessions talk to each other. Between an overseer and its ministers, art2's messages stay the channel.
 
 ## Switches
 
@@ -63,6 +66,7 @@ Set in the project `CLAUDE.md` (the base doc's core block):
 | Several projects at once | one overseer (art2), each project a minister on art1 or art5, with or without art4 |
 | A project with a web UI | its session plus a browser session (art6) on the PC |
 | Talking to a session from a claude.ai chat, also on the phone | its session plus a logger session (art8) and a chat in a claude.ai Project |
+| Two sessions talking directly, e.g. a claude.ai chat and a Code session | both with art11 and one line doc, `Telephone – <line>`; the developer pastes its link into each, marking sender and receiver |
 | Understanding support tickets | a claude.ai Project Tickets with art9, one chat per ticket (in Code: `~/tickets`) |
 | Assigning a week's hours to tickets | one Code session with art10 and the vault's MCP server (`~/coding/week`) |
 | One repo on two machines | one session builds and oversees (base + art2), the other verifies as its minister |
@@ -117,4 +121,4 @@ Every doc ends with its stamp, e.g. a2-3f9c21aa: the short alias (a2 = art2), th
 3. Add its row to `cabinets.tsv` in the claude\_artifacts repo; working-env reads it through its submodule, so claude-spawn knows it.
 4. No other doc changes. They all link here.
 
-Version: a0-a4c8a51d
+Version: a0-1146ea54

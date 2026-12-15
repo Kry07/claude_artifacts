@@ -6,7 +6,7 @@ How to use the Cabinet docs and the claude\_artifacts repo: which doc to give a 
 
 ## The docs
 
-Every session runs exactly one base, Base Ant or Base Owl, and may add art2, art3, art4, art6 or art8 on top. Cabinet 7, 9 and 10 are the exceptions: they stand alone, with no base. The rules for combining are in [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH).
+Every session runs exactly one base, Base Ant or Base Owl, and may add art2, art3, art4, art6 or art8 on top. Cabinet 7, 9 and 10 are the exceptions: they stand alone, with no base. Cabinet 11 goes on top of any session except Cabinet 7. The rules for combining are in [Cabinet 0 – Index](https://claude.ai/artifact/TwFz84TC9NKjoE3K3PTcFH).
 
 | Alias | Doc | Kind | Pick it when |
 | --- | --- | --- | --- |
@@ -21,6 +21,7 @@ Every session runs exactly one base, Base Ant or Base Owl, and may add art2, art
 | art8 | [Cabinet 8 – Logger](https://claude.ai/artifact/1vxFHCCPTQDzroXhsDBB9W) | partner | you want to talk to a session from a claude.ai chat, also on the phone |
 | art9 | [Cabinet 9 – Tickets](https://claude.ai/artifact/H6xS4R88BeUWThQ8jNESmW) | desk | you want help with a support ticket: estimate, verdict, customer reply, billing note |
 | art10 | [Cabinet 10 – Week Hours](https://claude.ai/artifact/F9rbuCTFSQAfLkbzAsvGWX) | desk | you assign a week's hours to tickets before billing, from your daily notes and call lists |
+| art11 | [Cabinet 11 – Telephone](https://claude.ai/artifact/KRndoFDhdUmFNwcH9NsNp4) | line | two of your sessions talk directly through one shared Claude Doc; you mark who sends and who receives |
 
 Base Ant and Base Owl are equal; Base Owl is the newer model, not the successor.
 
@@ -43,6 +44,7 @@ The session reads the docs on claude.ai, replies with its DOCS line (the stamps 
 | Talking to a session from a chat | the project session, plus `claude-spawn logger <client>` (art8) and a claude.ai Project with the text it prints |
 | Understanding support tickets | a claude.ai Project `Tickets` with the instructions block from art9, one chat per ticket, then `ticket <file>` |
 | Assigning a week's hours to tickets | add the vault's MCP server once (art10, Setup), then `claude-spawn open week ~/coding/week -n -c art10` and `week` |
+| Two sessions talking directly | make a doc `Telephone – <line>` with tabs Requests, Answers, Notes; paste `art11 line <link> · you: sender · partner: <name>` into one session and `… you: receiver …` into the other |
 | Fabian's rules | `art1,art7` or `art5,art7`, with `Skeleton: on` in the project `CLAUDE.md` |
 
 Without claude-spawn, paste into a new session: `Read and apply these Cabinet docs, in this order: <links>. Run their First steps.`

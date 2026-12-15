@@ -24,3 +24,5 @@ a9-1b87302d	2026-12-10	a9-d250b42a	rules	b4b5acdd7b6ae302eb3e3abf6d956fc3	chat-f
 a0-5e9d6b5c	2026-12-10	a0-e5e26e7a	wording	28d59a0de2d87112e9f777b73b4ec3ad	art9 row and Tickets setup: chat-first
 a10-67520e84	2026-12-11	-	initial	df38beff3a47dc1725d365bb3901df42	Week Hours desk: assign a week's time to tickets from daily notes and evidence
 a0-a4c8a51d	2026-12-11	a0-5e9d6b5c	rules	d6ce9f1ea7b6215418a3ad3f9f0c4cfb	art10 Week Hours added: docs table, desk rule, who works with whom, setup row
+a11-15484496	2026-12-15	-	initial	deff85c9445e2b25c9a951129f71467b	Telephone: two sessions talk through one shared Claude Doc, sender and receiver marked by the developer
+a0-1146ea54	2026-12-15	a0-a4c8a51d	rules	0b55304bb64ff826186147ab0726fde3	art11 Telephone added: docs table, line rule, combines with all but art7, setup row
