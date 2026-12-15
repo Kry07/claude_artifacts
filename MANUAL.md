@@ -43,7 +43,7 @@ The session reads the docs on claude.ai, replies with its DOCS line (the stamps 
 | A web UI to test | the project session, plus `claude-spawn browser <client>` (art6) |
 | Talking to a session from a chat | the project session, plus `claude-spawn logger <client>` (art8) and a claude.ai Project with the text it prints |
 | Understanding support tickets | a claude.ai Project `Tickets` with the instructions block from art9, one chat per ticket, then `ticket <file>` |
-| Assigning a week's hours to tickets | add the vault's MCP server once (art10, Setup), then `claude-spawn open week ~/coding/week -n -c art10` and `week` |
+| Assigning a week's hours to tickets | add the vault's MCP server once (art10, Setup), then `claude-spawn open week ~/claude/desks/week -n -c art10` and `week` |
 | Two sessions talking directly | first `/phone receiver folder <path>` (or `cloud <project>`) in any Code session; the receiver makes the line and shows you `/phone sender <link>` to type in the other |
 | Fabian's rules | `art1,art7` or `art5,art7`, with `Skeleton: on` in the project `CLAUDE.md` |
 

@@ -32,3 +32,7 @@ a11-2781725a	2026-12-15	a11-20121e07	rules	485bd959207352221d487bde1dd8fc14	Rece
 a11-8dcf831a	2026-12-15	a11-2781725a	rules	51393a3492577521d026ec05b2d4c0b1	redial (REDIAL/PONG), end (HUNG UP/OK), status line reported by both sessions; /phone status, redial, end
 a0-a4e13d47	2026-12-15	a0-37e4b519	rules	29b9d03ee75a58642b2478d676aaba31	daemon LOG <text>: always accepted, shown and logged, never acted on
 a11-9f31987b	2026-12-15	a11-8dcf831a	rules	611ee945991cc503fe565e56c15288c5	status lines also go to the daemon as LOG
+a0-eed068f6	2026-12-15	a0-a4e13d47	rules	aabce244b0c7d42a6a8635a82a0b6b0b	session folders that are no repo live in ~/claude/desks (machine layout)
+a2-f9292e76	2026-12-15	a2-398d1d7d	rules	297a0648d38481f59157ab71ebd7d59d	session folders that are no repo live in ~/claude/desks (machine layout)
+a9-6de492a4	2026-12-15	a9-1b87302d	rules	deac64552f432a2f30282b0f3a55b1ba	session folders that are no repo live in ~/claude/desks (machine layout)
+a10-7602e499	2026-12-15	a10-67520e84	rules	964a5db95d2d4f7ad5c2f104cc6f6a1f	session folders that are no repo live in ~/claude/desks (machine layout)

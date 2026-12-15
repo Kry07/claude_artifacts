@@ -67,8 +67,8 @@ Set in the project `CLAUDE.md` (the base doc's core block):
 | A project with a web UI | its session plus a browser session (art6) on the PC |
 | Talking to a session from a claude.ai chat, also on the phone | its session plus a logger session (art8) and a chat in a claude.ai Project |
 | Two sessions talking directly, e.g. a claude.ai chat and a Code session | both with art11 and one line doc, `Telephone – <line>`; first /phone receiver folder \<path> (or cloud \<project>), then /phone sender \<link> in the other (art11, Starting a line) |
-| Understanding support tickets | a claude.ai Project Tickets with art9, one chat per ticket (in Code: `~/tickets`) |
-| Assigning a week's hours to tickets | one Code session with art10 and the vault's MCP server (`~/coding/week`) |
+| Understanding support tickets | a claude.ai Project Tickets with art9, one chat per ticket (in Code: `~/claude/desks/tickets`) |
+| Assigning a week's hours to tickets | one Code session with art10 and the vault's MCP server (`~/claude/desks/week`) |
 | One repo on two machines | one session builds and oversees (base + art2), the other verifies as its minister |
 | Two or more developers | each person's setup as above, plus art3 for the envoys |
 
@@ -124,4 +124,4 @@ Every doc ends with its stamp, e.g. a2-3f9c21aa: the short alias (a2 = art2), th
 3. Add its row to `cabinets.tsv` in the claude\_artifacts repo; working-env reads it through its submodule, so claude-spawn knows it.
 4. No other doc changes. They all link here.
 
-Version: a0-a4e13d47
+Version: a0-eed068f6

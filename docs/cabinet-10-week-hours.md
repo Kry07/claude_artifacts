@@ -23,7 +23,7 @@ A week session helps the developer assign a week's working time to tickets, so t
 
 ## Setup
 
-1. A folder for the session, e.g. `~/coding/week`, started with `claude-spawn open week ~/coding/week -n -c art10`.
+1. A folder for the session, e.g. `~/claude/desks/week`, started with `claude-spawn open week ~/claude/desks/week -n -c art10`.
 2. The vault, through the MCP server of the Obsidian plugin the developer uses (HTTP on `127.0.0.1`, with a bearer token). Add it once per machine, in a terminal (not in a session):
 
 ```
@@ -101,4 +101,4 @@ Why: <one line, from what the developer did or said>
 
 Use `rules` instead of `wording` for a change to Rules or the flow. No personal or ticket data in it. The developer pastes it to the docs keeper or leaves it as a comment on this doc; the keeper queues it, and proposes a change once the same Key has come twice or the developer asks. This doc stays under about 150 lines: a note that adds text says what it replaces.
 
-Version: a10-67520e84
+Version: a10-7602e499

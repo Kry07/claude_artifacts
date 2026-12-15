@@ -218,8 +218,8 @@ Why:   <what this ticket needed that the doc did not give, in general terms>
 
 ## In Claude Code only
 
-- Start: `claude-spawn open tickets ~/tickets -n -c art9`, with `~/tickets/CLAUDE.md` holding the Setup block's lines.
-- One folder per ticket, `~/tickets/<YYYY-MM-DD>-<customer>-<topic>/`: the ticket in `source/` (never changed), `TICKET.md` (estimate, verdict, outcome), `reply.md`, `billing.txt`. The folder stays on the machine, never in a repo or a shared doc.
+- Start: `claude-spawn open tickets ~/claude/desks/tickets -n -c art9`, with `~/claude/desks/tickets/CLAUDE.md` holding the Setup block's lines.
+- One folder per ticket, `~/claude/desks/tickets/<YYYY-MM-DD>-<customer>-<topic>/`: the ticket in `source/` (never changed), `TICKET.md` (estimate, verdict, outcome), `reply.md`, `billing.txt`. The folder stays on the machine, never in a repo or a shared doc.
 - `read_msg.py` runs as `uvx --with olefile --from extract-msg python -I read_msg.py <file>`.
 
-Version: a9-1b87302d
+Version: a9-6de492a4
