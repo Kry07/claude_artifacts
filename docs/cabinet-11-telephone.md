@@ -41,7 +41,7 @@ A receiver that `claude-spawn phone` started may be a new session that knows not
 
 1. Read the line and find the receiver's `READY` comment, written by the developer's account (Rule 6).
 2. Call `S-0 | ping`. The receiver answers `TAKEN S-0`, then `DONE S-0 pong`.
-3. Both tell the developer `art11 line <line> stable`. If `DONE S-0` has not come after 5 minutes (a chat receiver: at the developer's next turn there), tell them `art11 line <line> not stable: <what is missing>`.
+3. Both report the line's status to the developer (Status): `stable`. If `DONE S-0` has not come after 5 minutes (a chat receiver: at the developer's next turn there), the status says `not stable: <what is missing>`.
 4. A Code sender sends its machine's daemon `LINE <line> link=<link> sender=<your name>`.
 
 The daemon only records the line, so its STATUS lists it. It never reads or writes the doc. The developer typed `/phone`, so these LINE messages are part of their word (Rule 4). If the daemon refuses `LINE`, it still runs an older template: carry on, the line works without it. Tell the developer, and send `LINE` again once they have restarted the daemon.
@@ -100,7 +100,9 @@ In any Code session, with `claude-spawn` (working-env):
 | `/phone receiver cloud <project> [line]` | prints the instructions for the claude.ai Project `<project>`; you paste them there, start a chat and type `phone receiver <line>` |
 | `/phone sender <link>` | this session does the Sender setup |
 | `/phone list` | this machine's lines, as the daemon has them |
-| `/phone off <line>` | hangs up here and tells the daemon |
+| `/phone status` | this session reports the line's status |
+| `/phone redial <line>` | in a session on the line: it redials. In any other Code session: the line's folder receiver on this machine is started (resumed) or told, and redials |
+| `/phone end <line>` | in a session on the line: it ends the line. In any other Code session: the line is marked off and its folder receiver here is told to end it |
 
 Without claude-spawn: paste the marker line `art11 line <link> · you: receiver|sender · partner: <name>` (for a new line: `art11 line new <line> · you: receiver`).
 
@@ -110,12 +112,20 @@ Without claude-spawn: paste the marker line `art11 line <link> · you: receiver|
 | --- | --- |
 | `line` | check the line now |
 | `calls` | list the open calls, with their status |
-| `hang up` | stop listening (Code: delete the job), comment `HUNG UP <your name>` on the Requests tab, a Code session sends its daemon `LINE <line> off`; the doc stays as the record |
+| `status` | report the line's status (Status); nothing goes on the line |
+| `redial` | set up listening again from your notes (Code: a new job), comment `REDIAL <your name>` on the Requests tab, wait for `PONG` in its thread (5 minutes; a chat partner: its developer's next turn), then report the status: `stable`, or `not stable: no PONG` |
+| `end` (or `hang up`) | stop listening (Code: delete the job), comment `HUNG UP <your name>` on the Requests tab, a Code session sends its daemon `LINE <line> off`; report the status `ended`. The doc stays as the record |
 
-When your partner comments `HUNG UP`, stop listening and tell the developer.
+When your partner comments `REDIAL <name>`: set up listening again if it had stopped, reply `PONG <your name>` in its thread, and report the status. When your partner comments `HUNG UP <name>`: stop listening, reply `OK <your name>` in its thread, and report the status `ended`. So after a pairing, a redial or an end, both sessions show the developer where the line stands.
+
+**Status**, one line to the developer:
+
+```
+art11 line <line> · stable|ended|not stable: <why> · you: sender|receiver|both · partner: <name> · listening: every 2 min|at your turns|off · open calls: <ids>|none
+```
 
 ## Learning
 
 When the line works badly (missed calls, double answers, a status that does not fit), propose an improvement to the docs keeper: `DOC REQUEST art11 rules` or `wording`, with the change. Never edit this doc yourself.
 
-Version: a11-2781725a
+Version: a11-8dcf831a

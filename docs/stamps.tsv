@@ -29,3 +29,4 @@ a0-1146ea54	2026-12-15	a0-a4c8a51d	rules	0b55304bb64ff826186147ab0726fde3	art11 
 a11-20121e07	2026-12-15	a11-15484496	rules	aa0214b132948680480c21f80dd83277	Pairing with /phone (receiver first, READY, ping, stable), daemon LINE record, TAKEN, S-/R- ids, author check, chat receivers attended only
 a0-37e4b519	2026-12-15	a0-1146ea54	rules	634a0b57a046b82f40edc6cf4ed1bee8	claude-spawn phone and /phone in Starting sessions, daemon LINE message, STATUS lists lines, art11 setup row
 a11-2781725a	2026-12-15	a11-20121e07	rules	485bd959207352221d487bde1dd8fc14	Receiver report both ways, --task for a new receiver session, carry on when the daemon refuses LINE
+a11-8dcf831a	2026-12-15	a11-2781725a	rules	51393a3492577521d026ec05b2d4c0b1	redial (REDIAL/PONG), end (HUNG UP/OK), status line reported by both sessions; /phone status, redial, end
