@@ -26,3 +26,5 @@ a10-67520e84	2026-12-11	-	initial	df38beff3a47dc1725d365bb3901df42	Week Hours de
 a0-a4c8a51d	2026-12-11	a0-5e9d6b5c	rules	d6ce9f1ea7b6215418a3ad3f9f0c4cfb	art10 Week Hours added: docs table, desk rule, who works with whom, setup row
 a11-15484496	2026-12-15	-	initial	deff85c9445e2b25c9a951129f71467b	Telephone: two sessions talk through one shared Claude Doc, sender and receiver marked by the developer
 a0-1146ea54	2026-12-15	a0-a4c8a51d	rules	0b55304bb64ff826186147ab0726fde3	art11 Telephone added: docs table, line rule, combines with all but art7, setup row
+a11-20121e07	2026-12-15	a11-15484496	rules	aa0214b132948680480c21f80dd83277	Pairing with /phone (receiver first, READY, ping, stable), daemon LINE record, TAKEN, S-/R- ids, author check, chat receivers attended only
+a0-37e4b519	2026-12-15	a0-1146ea54	rules	634a0b57a046b82f40edc6cf4ed1bee8	claude-spawn phone and /phone in Starting sessions, daemon LINE message, STATUS lists lines, art11 setup row

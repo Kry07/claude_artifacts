@@ -44,7 +44,7 @@ The session reads the docs on claude.ai, replies with its DOCS line (the stamps 
 | Talking to a session from a chat | the project session, plus `claude-spawn logger <client>` (art8) and a claude.ai Project with the text it prints |
 | Understanding support tickets | a claude.ai Project `Tickets` with the instructions block from art9, one chat per ticket, then `ticket <file>` |
 | Assigning a week's hours to tickets | add the vault's MCP server once (art10, Setup), then `claude-spawn open week ~/coding/week -n -c art10` and `week` |
-| Two sessions talking directly | make a doc `Telephone – <line>` with tabs Requests, Answers, Notes; paste `art11 line <link> · you: sender · partner: <name>` into one session and `… you: receiver …` into the other |
+| Two sessions talking directly | first `/phone receiver folder <path>` (or `cloud <project>`) in any Code session; the receiver makes the line and shows you `/phone sender <link>` to type in the other |
 | Fabian's rules | `art1,art7` or `art5,art7`, with `Skeleton: on` in the project `CLAUDE.md` |
 
 Without claude-spawn, paste into a new session: `Read and apply these Cabinet docs, in this order: <links>. Run their First steps.`

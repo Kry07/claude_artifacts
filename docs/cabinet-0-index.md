@@ -66,7 +66,7 @@ Set in the project `CLAUDE.md` (the base doc's core block):
 | Several projects at once | one overseer (art2), each project a minister on art1 or art5, with or without art4 |
 | A project with a web UI | its session plus a browser session (art6) on the PC |
 | Talking to a session from a claude.ai chat, also on the phone | its session plus a logger session (art8) and a chat in a claude.ai Project |
-| Two sessions talking directly, e.g. a claude.ai chat and a Code session | both with art11 and one line doc, `Telephone – <line>`; the developer pastes its link into each, marking sender and receiver |
+| Two sessions talking directly, e.g. a claude.ai chat and a Code session | both with art11 and one line doc, `Telephone – <line>`; first /phone receiver folder \<path> (or cloud \<project>), then /phone sender \<link> in the other (art11, Starting a line) |
 | Understanding support tickets | a claude.ai Project Tickets with art9, one chat per ticket (in Code: `~/tickets`) |
 | Assigning a week's hours to tickets | one Code session with art10 and the vault's MCP server (`~/coding/week`) |
 | One repo on two machines | one session builds and oversees (base + art2), the other verifies as its minister |
@@ -80,6 +80,7 @@ With `claude-spawn` (working-env):
 - The opening prompt names the expected versions and asks for the DOCS line (see Versions).
 - `claude-spawn browser <client> --hosts 127.0.0.1:8088` sets up and starts a browser session paired with that client.
 - `claude-spawn logger <client>` sets up and starts a logger session paired with that client; it prints the pairing line and the text for the chat's project.
+- `claude-spawn phone receiver folder <path>` (or `cloud <project>`) sets up the receiver of a telephone line (art11); `/phone sender <link>` pairs the sender; `claude-spawn phone list` shows this machine's lines.
 - `claude-spawn list` shows the sessions and whether their docs are current (`current`, `old` = wording only, `OLD` = rules changed, `unread`, `differs`, `unknown`, `unrecorded`); `--stale` shows only the ones behind. `claude-cli docs` has the details, and `claude-cli docs log art2 --since <stamp>` lists what changed.
 - When a doc changes, and only when the developer says so: `claude-spawn refresh <name>` asks a running session to re-read the changed docs; `claude-spawn respawn <name>` closes it with a handover and starts it with a fresh conversation on the current docs.
 - `claude-spawn cabinets` lists the docs with their current stamps, and `claude-spawn help <command>` prints a command's options. The same spelling works on Linux and Windows.
@@ -95,10 +96,11 @@ Every machine runs `daemon-<machine>`, e.g. `daemon-pckolja` and `daemon-mbedv-d
 | `SPAWN session <name> [folder] [new\|resume] [artN,…\|image=<image>] [trust]` | `SPAWNED <name> on <machine>` and the command's output, or `FAILED …` |
 | `SPAWN browser <client> [hosts=h1,h2]` | `SPAWNED <client>-browser on <machine>` and the pairing line; `FAILED …` on a headless machine |
 | `SPAWN logger <client>` | `SPAWNED <client>-logger on <machine>` and the pairing line, or `FAILED …` |
-| `STATUS` | `STATUS <machine>`, then `this machine: desktop` or `headless (no browser sessions)`, then one line per saved session: name, running or stopped, doc state, stamps, folder |
+| `STATUS` | `STATUS <machine>`, then `this machine: desktop` or `headless (no browser sessions)`, then one line per saved session: name, running or stopped, doc state, stamps, folder; then lines: and this machine's telephone lines |
 | `REFRESH <name> [artN …] [force]`, `REFRESH stale` | `REFRESHED …` after the session re-read prompt was sent (it waits until the session is idle), or `FAILED …` |
 | `RESPAWN <name> [resume]` | `RESPAWNED <name> on <machine>` after close with handover and a fresh start, or `FAILED …` |
 | `SHUTDOWN <machine>` | `SHUTTING DOWN <machine>` at once; every session closes with its handover, all are disabled, the daemon stops itself; then `SHUT DOWN <machine>` or `FAILED …` |
+| `LINE <line> [link=<url>] [sender=<name>]`, `LINE <line> off` | `LINE <line> recorded on <machine>` or `LINE <line> off on <machine>`; it only records a telephone line (art11) for STATUS and never reads or writes the line |
 
 A session can't respawn itself; it asks its daemon. REFRESH and RESPAWN are sent only when the developer asked for them.
 
@@ -121,4 +123,4 @@ Every doc ends with its stamp, e.g. a2-3f9c21aa: the short alias (a2 = art2), th
 3. Add its row to `cabinets.tsv` in the claude\_artifacts repo; working-env reads it through its submodule, so claude-spawn knows it.
 4. No other doc changes. They all link here.
 
-Version: a0-1146ea54
+Version: a0-37e4b519
