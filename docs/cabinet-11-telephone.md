@@ -30,10 +30,12 @@ A Claude Doc titled `Telephone – <line>`, with three tabs:
 
 **1. The receiver** (`/phone receiver folder <path> [line]` in any Code session, or `/phone receiver cloud <project> [line]`; see Starting a line). Its Receiver setup:
 
+A receiver that `claude-spawn phone` started may be a new session that knows nothing else. Its opening prompt may end with `Your work on this line: …`: that is what the developer wants it for. Keep it in your notes with the line.
+
 1. Make the line doc and comment `READY <line> <your name>` on its Requests tab.
 2. Start listening (Listening).
 3. A Code receiver sends its machine's daemon `LINE <line> link=<the doc's link>`.
-4. Show the developer what to type in the sender: `/phone sender <link>` for a Code session, or for a chat `art11 line <link> · you: sender · partner: <your name>`.
+4. Report to the developer: the line's link, the `READY` comment, that you listen, and the daemon's reply. Then what to type in the sender, both ways: `/phone sender <link>` in a Code session, `art11 line <link> · you: sender · partner: <your name>` in a claude.ai chat.
 
 **2. The sender** (`/phone sender <link>`, or the marker line pasted into a chat). Its Sender setup:
 
@@ -42,7 +44,7 @@ A Claude Doc titled `Telephone – <line>`, with three tabs:
 3. Both tell the developer `art11 line <line> stable`. If `DONE S-0` has not come after 5 minutes (a chat receiver: at the developer's next turn there), tell them `art11 line <line> not stable: <what is missing>`.
 4. A Code sender sends its machine's daemon `LINE <line> link=<link> sender=<your name>`.
 
-The daemon only records the line, so its STATUS lists it. It never reads or writes the doc. The developer typed `/phone`, so these LINE messages are part of their word (Rule 4).
+The daemon only records the line, so its STATUS lists it. It never reads or writes the doc. The developer typed `/phone`, so these LINE messages are part of their word (Rule 4). If the daemon refuses `LINE`, it still runs an older template: carry on, the line works without it. Tell the developer, and send `LINE` again once they have restarted the daemon.
 
 The marker `you: both` lets a session call and answer on the same line.
 
@@ -94,7 +96,7 @@ In any Code session, with `claude-spawn` (working-env):
 
 | You type | What happens |
 | --- | --- |
-| `/phone receiver folder <path> [line]` | the Code session in `<path>` (`--name`: another name) is started, resumed, or told if it runs, and does the Receiver setup |
+| `/phone receiver folder <path> [line]` | the Code session in `<path>` (`--name`: another name) is started, resumed, or told if it runs, and does the Receiver setup. Options: --task "\<what it is for>" (a new session knows nothing else), -c \<its own docs>, -n (a new conversation), -t (trust the folder) |
 | `/phone receiver cloud <project> [line]` | prints the instructions for the claude.ai Project `<project>`; you paste them there, start a chat and type `phone receiver <line>` |
 | `/phone sender <link>` | this session does the Sender setup |
 | `/phone list` | this machine's lines, as the daemon has them |
@@ -116,4 +118,4 @@ When your partner comments `HUNG UP`, stop listening and tell the developer.
 
 When the line works badly (missed calls, double answers, a status that does not fit), propose an improvement to the docs keeper: `DOC REQUEST art11 rules` or `wording`, with the change. Never edit this doc yourself.
 
-Version: a11-20121e07
+Version: a11-2781725a
