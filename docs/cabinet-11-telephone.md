@@ -124,8 +124,10 @@ When your partner comments `REDIAL <name>`: set up listening again if it had sto
 art11 line <line> · stable|ended|not stable: <why> · you: sender|receiver|both · partner: <name> · listening: every 2 min|at your turns|off · open calls: <ids>|none
 ```
 
+A Code session also sends each status line to its machine's daemon as `LOG <status line>`, so the daemon's chat and log show what both sides report. The daemon only notes it (`LOGGED`).
+
 ## Learning
 
 When the line works badly (missed calls, double answers, a status that does not fit), propose an improvement to the docs keeper: `DOC REQUEST art11 rules` or `wording`, with the change. Never edit this doc yourself.
 
-Version: a11-8dcf831a
+Version: a11-9f31987b

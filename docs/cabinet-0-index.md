@@ -101,6 +101,7 @@ Every machine runs `daemon-<machine>`, e.g. `daemon-pckolja` and `daemon-mbedv-d
 | `RESPAWN <name> [resume]` | `RESPAWNED <name> on <machine>` after close with handover and a fresh start, or `FAILED …` |
 | `SHUTDOWN <machine>` | `SHUTTING DOWN <machine>` at once; every session closes with its handover, all are disabled, the daemon stops itself; then `SHUT DOWN <machine>` or `FAILED …` |
 | `LINE <line> [link=<url>] [sender=<name>]`, `LINE <line> off` | `LINE <line> recorded on <machine>` or `LINE <line> off on <machine>`; it only records a telephone line (art11) for STATUS and never reads or writes the line |
+| `LOG <text>` | `LOGGED`; always accepted: any of the developer's sessions reports something (e.g. a line's status), the daemon shows it in its chat and its log and never acts on it |
 
 A session can't respawn itself; it asks its daemon. REFRESH and RESPAWN are sent only when the developer asked for them.
 
@@ -123,4 +124,4 @@ Every doc ends with its stamp, e.g. a2-3f9c21aa: the short alias (a2 = art2), th
 3. Add its row to `cabinets.tsv` in the claude\_artifacts repo; working-env reads it through its submodule, so claude-spawn knows it.
 4. No other doc changes. They all link here.
 
-Version: a0-37e4b519
+Version: a0-a4e13d47

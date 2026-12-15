@@ -30,3 +30,5 @@ a11-20121e07	2026-12-15	a11-15484496	rules	aa0214b132948680480c21f80dd83277	Pair
 a0-37e4b519	2026-12-15	a0-1146ea54	rules	634a0b57a046b82f40edc6cf4ed1bee8	claude-spawn phone and /phone in Starting sessions, daemon LINE message, STATUS lists lines, art11 setup row
 a11-2781725a	2026-12-15	a11-20121e07	rules	485bd959207352221d487bde1dd8fc14	Receiver report both ways, --task for a new receiver session, carry on when the daemon refuses LINE
 a11-8dcf831a	2026-12-15	a11-2781725a	rules	51393a3492577521d026ec05b2d4c0b1	redial (REDIAL/PONG), end (HUNG UP/OK), status line reported by both sessions; /phone status, redial, end
+a0-a4e13d47	2026-12-15	a0-37e4b519	rules	29b9d03ee75a58642b2478d676aaba31	daemon LOG <text>: always accepted, shown and logged, never acted on
+a11-9f31987b	2026-12-15	a11-8dcf831a	rules	611ee945991cc503fe565e56c15288c5	status lines also go to the daemon as LOG
