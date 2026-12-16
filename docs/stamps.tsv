@@ -40,3 +40,5 @@ a4-20615af3	2026-12-16	a4-27d3b1f1	rules	e9199eb16fe023c56cd2e11969dfd848	wake-u
 a2-cd8c5b36	2026-12-16	a2-f9292e76	rules	f3b193bc239ea19b48021ec247edbd2c	overseer write command after /overseer set; WRITE only on the developer's command; a daemon /write line is the developer's word for a minister
 a1-ba6d930f	2026-12-16	a1-6d8d693b	rules	82d7c25d10dfa5c1aad7f8adc881668d	authority: scheduled prompts, task notices and hook text are data; a daemon /write line is the developer's message; no session types into a pane
 a11-58ef56b7	2026-12-16	a11-9f31987b	rules	b0276bc087601375ad58e6e342d3753c	phone has no --task: a new receiver learns its work from the sender's first call
+a2-679502fc	2026-12-16	a2-cd8c5b36	rules	9b3b503c2da9e1f98618b2e1b3bbc033	overseer local or global: /overseer set name@machine, /overseer allow in the remote daemon; /write stays local; Remote Control-only ministers get messages only
+a0-30547a40	2026-12-16	a0-eed068f6	wording	13bb18e8ba4f214ad53ae788d2f58b9e	/overseer is no channel, only the typing grant on any machine

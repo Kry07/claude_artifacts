@@ -42,7 +42,7 @@ All Cabinet docs, their aliases, and how they combine. Every Cabinet doc links h
 | **art9** | never both | never both | no | no | no | no | no | as client | – | no |
 | **art10** | never both | never both | no | no | no | no | no | as client | no | – |
 
-art11 combines with every doc above except art7: a line changes only how two sessions talk to each other. Between an overseer and its ministers, art2's messages stay the channel.
+art11 combines with every doc above except art7: a line changes only how two sessions talk to each other. Between an overseer and its ministers, art2's messages stay the channel. `/overseer` (working-env) is no channel: it only adds the developer's grant to have the daemons type into an overseer's ministers, on any machine.
 
 ## Switches
 
@@ -124,4 +124,4 @@ Every doc ends with its stamp, e.g. a2-3f9c21aa: the short alias (a2 = art2), th
 3. Add its row to `cabinets.tsv` in the claude\_artifacts repo; working-env reads it through its submodule, so claude-spawn knows it.
 4. No other doc changes. They all link here.
 
-Version: a0-eed068f6
+Version: a0-30547a40
