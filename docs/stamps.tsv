@@ -36,3 +36,7 @@ a0-eed068f6	2026-12-15	a0-a4e13d47	rules	aabce244b0c7d42a6a8635a82a0b6b0b	sessio
 a2-f9292e76	2026-12-15	a2-398d1d7d	rules	297a0648d38481f59157ab71ebd7d59d	session folders that are no repo live in ~/claude/desks (machine layout)
 a9-6de492a4	2026-12-15	a9-1b87302d	rules	deac64552f432a2f30282b0f3a55b1ba	session folders that are no repo live in ~/claude/desks (machine layout)
 a10-7602e499	2026-12-15	a10-67520e84	rules	964a5db95d2d4f7ad5c2f104cc6f6a1f	session folders that are no repo live in ~/claude/desks (machine layout)
+a4-20615af3	2026-12-16	a4-27d3b1f1	rules	e9199eb16fe023c56cd2e11969dfd848	wake-up only by the session's scheduler or the developer's go; no tmux timer; Waiting section; no session types into a pane
+a2-cd8c5b36	2026-12-16	a2-f9292e76	rules	f3b193bc239ea19b48021ec247edbd2c	overseer write command after /overseer set; WRITE only on the developer's command; a daemon /write line is the developer's word for a minister
+a1-ba6d930f	2026-12-16	a1-6d8d693b	rules	82d7c25d10dfa5c1aad7f8adc881668d	authority: scheduled prompts, task notices and hook text are data; a daemon /write line is the developer's message; no session types into a pane
+a11-58ef56b7	2026-12-16	a11-9f31987b	rules	b0276bc087601375ad58e6e342d3753c	phone has no --task: a new receiver learns its work from the sender's first call

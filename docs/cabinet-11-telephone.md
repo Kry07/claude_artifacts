@@ -30,7 +30,7 @@ A Claude Doc titled `Telephone – <line>`, with three tabs:
 
 **1. The receiver** (`/phone receiver folder <path> [line]` in any Code session, or `/phone receiver cloud <project> [line]`; see Starting a line). Its Receiver setup:
 
-A receiver that `claude-spawn phone` started may be a new session that knows nothing else. Its opening prompt may end with `Your work on this line: …`: that is what the developer wants it for. Keep it in your notes with the line.
+A receiver that `claude-spawn phone` started may be a new session that knows nothing else: the sender's first call says what it is for.
 
 1. Make the line doc and comment `READY <line> <your name>` on its Requests tab.
 2. Start listening (Listening).
@@ -96,7 +96,7 @@ In any Code session, with `claude-spawn` (working-env):
 
 | You type | What happens |
 | --- | --- |
-| `/phone receiver folder <path> [line]` | the Code session in `<path>` (`--name`: another name) is started, resumed, or told if it runs, and does the Receiver setup. Options: --task "\<what it is for>" (a new session knows nothing else), -c \<its own docs>, -n (a new conversation), -t (trust the folder) |
+| `/phone receiver folder <path> [line]` | the Code session in `<path>` (`--name`: another name) is started, resumed, or told if it runs, and does the Receiver setup. Options: -c \<its own docs>, -n (a new conversation), -t (trust the folder) |
 | `/phone receiver cloud <project> [line]` | prints the instructions for the claude.ai Project `<project>`; you paste them there, start a chat and type `phone receiver <line>` |
 | `/phone sender <link>` | this session does the Sender setup |
 | `/phone list` | this machine's lines, as the daemon has them |
@@ -130,4 +130,4 @@ A Code session also sends each status line to its machine's daemon as `LOG <stat
 
 When the line works badly (missed calls, double answers, a status that does not fit), propose an improvement to the docs keeper: `DOC REQUEST art11 rules` or `wording`, with the change. Never edit this doc yourself.
 
-Version: a11-9f31987b
+Version: a11-58ef56b7
